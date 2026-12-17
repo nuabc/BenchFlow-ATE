@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "BenchFlow ATE — 模块化自动化测试架构全景",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [1340, 620],
+    "views": [
+      {
+        "id": "main-loop",
+        "label": "主链路：Web HMI → 执行引擎 → Multi-Bus → 硬件",
+        "focus": ["hmi", "api", "engine", "multibus", "hw"],
+        "note": "操作员通过离线单文件 Web 界面控制多工位并行测试，底层透明路由多种工业总线。"
+      },
+      {
+        "id": "onboarding-v2",
+        "label": "10 分钟零代码设备接入与流程编排",
+        "focus": ["api", "compiler", "catalog", "profiles", "engine"],
+        "note": "选硬件积木模板 + 扫串口在线点测 + Excel/CSV 导入测试步骤，自动编译生成档案。"
+      },
+      {
+        "id": "hybrid-safety",
+        "label": "局部混合仿真、安全互锁与合规报告",
+        "focus": ["engine", "multibus", "sim", "reports", "audit"],
+        "note": "单设备可切仿真联调，单总线断链隔离；急停免鉴权直达，全操作写入防篡改哈希审计链。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "hmi",
+      "type": "frontend",
+      "label": "离线 Web HMI",
+      "sublabel": "web/index.html",
+      "tag": "P1~P13 · 深/浅主题 · 白标",
+      "pos": [50, 260],
+      "size": [165, 80]
+    },
+    {
+      "id": "api",
+      "type": "security",
+      "label": "API 与安全网关",
+      "sublabel": "ui_server.py",
+      "tag": "RBAC · 急停免鉴权 · 409互斥",
+      "pos": [295, 260],
+      "size": [175, 80]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "多工位执行与判定",
+      "sublabel": "supervisor · executor · judge",
+      "tag": "状态机 · 容差硬判 · 安全互锁",
+      "pos": [555, 260],
+      "size": [190, 80]
+    },
+    {
+      "id": "multibus",
+      "type": "messagebus",
+      "label": "Multi-Bus 路由器",
+      "sublabel": "driver_multibus.py",
+      "tag": "RTU · TCP · SCPI · 断链隔离",
+      "pos": [830, 260],
+      "size": [185, 80]
+    },
+    {
+      "id": "hw",
+      "type": "external",
+      "label": "现货仪表与被测件",
+      "sublabel": "继电器 · 电源 · 负载 · 台表",
+      "tag": "零自研 PCB · 零 NI-VISA",
+      "pos": [1100, 260],
+      "size": [185, 80]
+    },
+    {
+      "id": "compiler",
+      "type": "backend",
+      "label": "接入编译与流程编排",
+      "sublabel": "compiler · builder",
+      "tag": "在线点测 · CSV · 单步试跑",
+      "pos": [290, 70],
+      "size": [185, 80]
+    },
+    {
+      "id": "catalog",
+      "type": "database",
+      "label": "硬件积木库",
+      "sublabel": "catalog/devices/*.json",
+      "tag": "8 款现货模板 · 零代码扩展",
+      "pos": [55, 70],
+      "size": [160, 80]
+    },
+    {
+      "id": "profiles",
+      "type": "database",
+      "label": "设备档案库",
+      "sublabel": "profiles/<name>/",
+      "tag": "devices · channels · procedures",
+      "pos": [560, 70],
+      "size": [180, 80]
+    },
+    {
+      "id": "audit",
+      "type": "security",
+      "label": "防篡改审计链",
+      "sublabel": "audit.py",
+      "tag": "append-only · SHA-256 链",
+      "pos": [295, 455],
+      "size": [175, 80]
+    },
+    {
+      "id": "reports",
+      "type": "database",
+      "label": "记录与检验报告",
+      "sublabel": "recorder.py + Jinja2",
+      "tag": "逐拍 CSV · 校准台账 · HTML 报告",
+      "pos": [555, 455],
+      "size": [190, 80]
+    },
+    {
+      "id": "sim",
+      "type": "cloud",
+      "label": "局部混合仿真",
+      "sublabel": "driver_sim.py",
+      "tag": "单设备切仿真 · 零硬件演示",
+      "pos": [835, 455],
+      "size": [175, 80]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "默认 127.0.0.1 本地安全域 · 停机/急停直通",
+      "wraps": ["hmi", "api", "audit"]
+    },
+    {
+      "kind": "region",
+      "label": "零代码配置与档案层（换设备只换配置）",
+      "wraps": ["catalog", "compiler", "profiles"]
+    },
+    {
+      "kind": "region",
+      "label": "BenchFlow 通用内核与多协议总线层",
+      "wraps": ["engine", "multibus", "reports", "sim"]
+    }
+  ],
+  "connections": [
+    { "id": "c1", "from": "hmi", "to": "api", "label": "HTTP / JSON", "variant": "emphasis" },
+    { "id": "c2", "from": "api", "to": "engine", "label": "工位控制", "variant": "emphasis" },
+    { "id": "c3", "from": "engine", "to": "multibus", "label": "批量读 / 写", "variant": "emphasis" },
+    { "id": "c4", "from": "multibus", "to": "hw", "label": "Modbus / SCPI", "variant": "emphasis" },
+    { "id": "c5", "from": "api", "to": "compiler", "label": "点测 / 编译" },
+    { "id": "c6", "from": "catalog", "to": "compiler", "label": "积木模板", "variant": "dashed" },
+    { "id": "c7", "from": "compiler", "to": "profiles", "label": "幂等生成" },
+    { "id": "c8", "from": "profiles", "to": "engine", "label": "载入档案", "variant": "dashed", "labelDy": 55 },
+    { "id": "c9", "from": "api", "to": "audit", "label": "留痕落盘", "variant": "security", "labelDy": 58 },
+    { "id": "c10", "from": "engine", "to": "reports", "label": "逐拍出报", "labelDy": 58 },
+    { "id": "c11", "from": "multibus", "to": "sim", "label": "按设备分流", "variant": "dashed", "labelDy": 58 }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "10 分钟极速接入（零画板）",
+      "items": [
+        "从 catalog/devices/ 一键点选 8 款现货模块，自动分站号并生成实时拓扑",
+        "P6 免重启在线点测（试读 / *IDN? / DO 脉冲自动复位），验通再编译点表",
+        "表格卡片或 Excel CSV 导入测试步骤，单步试跑后强制恢复安全态"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "多总线解耦与工业安全底盘",
+      "items": [
+        "同台架混挂 Modbus RTU + Modbus TCP + SCPI，零 NI-VISA 运行库依赖",
+        "单设备可独立切换 simulated 仿真，单总线掉线不影响其他总线采点",
+        "急停免登录直达，作业中 409 禁抢占串口，全操作写入防篡改哈希审计链"
+      ]
+    }
+  ]
+}

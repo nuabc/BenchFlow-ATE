@@ -57,34 +57,13 @@
 
 ## 🏗️ 系统架构全景
 
-```mermaid
-flowchart TD
-    subgraph UI["离线单文件 Web HMI（web/index.html · P1~P13 · Dark & Light）"]
-        G1["日常测试 (P1~P5)<br/>工位总览 · 详情 · 测试点实测 · 趋势 · 报告"]
-        G2["设备与流程 (P6~P9)<br/>设备接入 2.0 · 流程编排 · 点表 · 计量标定"]
-        G3["系统与合规 (P10~P13)<br/>自检诊断 · 哈希审计 · 用户权限 · 白标设置"]
-    end
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/architecture-light.png">
+  <img alt="BenchFlow ATE 模块化自动化测试架构全景" src="docs/images/architecture-dark.png" width="100%">
+</picture>
 
-    subgraph CORE["BenchFlow Core（framework/ · 设备无关通用内核）"]
-        COMP["Device Compiler<br/>catalog/devices + devices.json → channels.csv + polls"]
-        PB["Procedure Builder<br/>卡片 / Excel CSV ↔ procedures.json + 单步试跑"]
-        EXEC["ChannelSupervisor & Executor<br/>多工位隔离 · 判定引擎 · 计算插件 · 安全互锁 · 报告"]
-    end
-
-    subgraph DRV["Multi-Bus 驱动路由层（零 NI-VISA 依赖）"]
-        MB["MultiBusDriver（按 device_id / bus_id 路由 & 故障隔离）"]
-        RTU["Modbus RTU<br/>RS-485 批量读 / DI 反相"]
-        TCP["Modbus TCP<br/>纯 Socket MBAP 帧"]
-        SCPI["SCPI Driver<br/>Serial / TCP Raw Socket"]
-        SIM["局部仿真 Simulated<br/>单设备级 Hybrid Sim"]
-    end
-
-    G2 --> COMP & PB
-    COMP & PB --> EXEC
-    G1 --> EXEC
-    EXEC --> MB
-    MB --> RTU & TCP & SCPI & SIM
-```
+> 💡 **可交互高清架构图**：本地克隆后直接用浏览器打开 [`docs/architecture.html`](docs/architecture.html)（由 Archify 生成），支持**深/浅主题切换、缩放漫游、3 个语义引导视图聚焦高亮，以及一键导出 PNG/SVG**；架构源文件位于 [`docs/diagrams/benchflow-architecture.json`](docs/diagrams/benchflow-architecture.json)。
 
 ---
 
