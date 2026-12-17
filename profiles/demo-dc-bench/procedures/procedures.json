@@ -1,0 +1,149 @@
+[
+  {
+    "meta": {
+      "procedure_id": "dc-factory-check",
+      "equipment": "demo-dc-bench",
+      "doc_number": "",
+      "doc_rev": "1.0",
+      "description": "直流电源模块出厂三步终检（演示）"
+    },
+    "mode": "AUTO",
+    "parameter_links": {
+      "PL001": {
+        "alias": "RLY1_K1",
+        "ts_param": "DO_CH0_RLY1_K1"
+      },
+      "PL002": {
+        "alias": "PSU1_VOLT",
+        "ts_param": "AI_CH0_PSU1_VOLT"
+      },
+      "PL003": {
+        "alias": "PSU1_VSET",
+        "ts_param": "AO_CH0_PSU1_VSET"
+      },
+      "PL004": {
+        "alias": "PSU1_OUT",
+        "ts_param": "DO_CH0_PSU1_OUT"
+      },
+      "PL005": {
+        "alias": "PSU1_CURR",
+        "ts_param": "AI_CH0_PSU1_CURR"
+      }
+    },
+    "paragraphs": [
+      {
+        "para_num": "1",
+        "para_name": "上电准备",
+        "order": 0,
+        "test_points": [
+          {
+            "tp_id": "1-1",
+            "order": 0,
+            "duration_s": 3.0,
+            "pause": true,
+            "max_time_s": 3.0,
+            "stability_s": 0.0,
+            "until": "MANUAL_NEXT",
+            "msg": "[ OPERATOR ] 连接被测电源模块，确认极性无误后点击继续",
+            "params": [
+              {
+                "param_link": "PL001",
+                "nominal": 1.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL002",
+                "display": true,
+                "report": true,
+                "nominal": 16.0,
+                "low_lim": 0.0,
+                "high_lim": 32.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "para_num": "2",
+        "para_name": "空载核对",
+        "order": 1,
+        "test_points": [
+          {
+            "tp_id": "2-1",
+            "order": 0,
+            "duration_s": 5.0,
+            "pause": false,
+            "max_time_s": 5.0,
+            "stability_s": 2.0,
+            "until": "ALWAYS",
+            "msg": "[ ATS ] 开启电源输出并校验空载电压与静态电流",
+            "params": [
+              {
+                "param_link": "PL003",
+                "nominal": 24.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL004",
+                "nominal": 1.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL002",
+                "display": true,
+                "report": true,
+                "nominal": 24.0,
+                "low_lim": 0.0,
+                "high_lim": 32.0,
+                "stability_s": 2.0
+              },
+              {
+                "param_link": "PL005",
+                "display": true,
+                "report": true,
+                "nominal": 1.0,
+                "low_lim": 0.0,
+                "high_lim": 5.0,
+                "stability_s": 2.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "para_num": "3",
+        "para_name": "安全下电",
+        "order": 2,
+        "test_points": [
+          {
+            "tp_id": "3-1",
+            "order": 0,
+            "duration_s": 2.0,
+            "pause": false,
+            "max_time_s": 2.0,
+            "stability_s": 0.0,
+            "until": "ALWAYS",
+            "msg": "[ ATS ] 断开输出与主继电器并完成终检",
+            "params": [
+              {
+                "param_link": "PL004",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL001",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

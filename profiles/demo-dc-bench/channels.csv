@@ -1,0 +1,14 @@
+﻿通道类型,通道号,通道名,描述,类型序号,工程单位,量程下限,量程上限,精度,时间平均ms,采集器从站,功能码,寄存器地址(hex),寄存器类型,数据类型,缩放系数,缩放偏移,容差类型,容差值,校准周期天,仪表型号,序列号,制造商,备注,设备ID,协议寻址,来源标记,安全态
+DO,0,DO_CH0_RLY1_K1,8路切换继电器 继电器 K1,1,,,,0,0,1,5,0x0000,coil,bool,1,0,,,0,通用工业 8 路隔离继电器（Modbus RTU/TCP）,,通用工业,MAIN_RELAY,rly1,,device:rly1,0
+DO,0,DO_CH0_RLY1_K2,8路切换继电器 继电器 K2,2,,,,0,0,1,5,0x0001,coil,bool,1,0,,,0,通用工业 8 路隔离继电器（Modbus RTU/TCP）,,通用工业,MAIN_RELAY,rly1,,device:rly1,0
+DO,0,DO_CH0_RLY1_K3,8路切换继电器 继电器 K3,3,,,,0,0,1,5,0x0002,coil,bool,1,0,,,0,通用工业 8 路隔离继电器（Modbus RTU/TCP）,,通用工业,MAIN_RELAY,rly1,,device:rly1,0
+DO,0,DO_CH0_RLY1_K4,8路切换继电器 继电器 K4,4,,,,0,0,1,5,0x0003,coil,bool,1,0,,,0,通用工业 8 路隔离继电器（Modbus RTU/TCP）,,通用工业,MAIN_RELAY,rly1,,device:rly1,0
+DO,0,DO_CH0_RLY1_K5,8路切换继电器 继电器 K5,5,,,,0,0,1,5,0x0004,coil,bool,1,0,,,0,通用工业 8 路隔离继电器（Modbus RTU/TCP）,,通用工业,MAIN_RELAY,rly1,,device:rly1,0
+DO,0,DO_CH0_RLY1_K6,8路切换继电器 继电器 K6,6,,,,0,0,1,5,0x0005,coil,bool,1,0,,,0,通用工业 8 路隔离继电器（Modbus RTU/TCP）,,通用工业,MAIN_RELAY,rly1,,device:rly1,0
+DO,0,DO_CH0_RLY1_K7,8路切换继电器 继电器 K7,7,,,,0,0,1,5,0x0006,coil,bool,1,0,,,0,通用工业 8 路隔离继电器（Modbus RTU/TCP）,,通用工业,MAIN_RELAY,rly1,,device:rly1,0
+DO,0,DO_CH0_RLY1_K8,8路切换继电器 继电器 K8,8,,,,0,0,1,5,0x0007,coil,bool,1,0,,,0,通用工业 8 路隔离继电器（Modbus RTU/TCP）,,通用工业,MAIN_RELAY,rly1,,device:rly1,0
+AI,0,AI_CH0_PSU1_VOLT,程控直流电源 输出电压回读,1,V,0.0,32.0,2,0,2,3,0x0010,holding,uint16,0.01,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,MAIN_PSU,psu1,,device:psu1,
+AI,0,AI_CH0_PSU1_CURR,程控直流电源 输出电流回读,2,A,0.0,5.0,3,0,2,3,0x0011,holding,uint16,0.001,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,MAIN_PSU,psu1,,device:psu1,
+AO,0,AO_CH0_PSU1_VSET,程控直流电源 目标电压设定,1,V,0.0,32.0,2,0,2,6,0x0000,holding,uint16,0.01,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,MAIN_PSU,psu1,,device:psu1,0.0
+DO,0,DO_CH0_PSU1_OUT,程控直流电源 输出开关,1,,,,0,0,2,6,0x0001,holding,uint16,1,0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,MAIN_PSU,psu1,,device:psu1,0
+AI,0,AI_CH0_DMM1_MEAS,SCPI基准万用表 主测量值,1,V,-1000.0,1000.0,4,0,,,,,,1.0,0.0,,,0,OWON XDM1041 / 通用 SCPI 台式万用表,,OWON / 通用 SCPI,MAIN_DMM,dmm1,MEAS?,device:dmm1,

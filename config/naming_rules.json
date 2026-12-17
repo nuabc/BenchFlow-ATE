@@ -1,0 +1,22 @@
+{
+  "schema": "ats922.naming/1.0",
+  "prefixes": {
+    "AI": "模拟输入",
+    "AO": "模拟输出",
+    "VAO": "虚拟模拟输出",
+    "DI": "数字输入",
+    "DO": "数字输出",
+    "CE": "计算通道",
+    "CMD": "命令通道"
+  },
+  "patterns": {
+    "channel": "^(AI|AO|VAO|DI|DO|CE|CMD)_(CH[0-9]+)_([A-Z][A-Z0-9_]*)$",
+    "global": "^(AI|AO|VAO|DI|DO|CE|CMD)_([A-Z][A-Z0-9_]*)$"
+  },
+  "rules": [
+    "通道名前缀必须来自 prefixes。",
+    "通道级信号必须包含 CHn，且 n 与通道表的通道号一致。",
+    "信号名使用大写 ASCII 字母、数字和下划线。",
+    "寄存器地址、缩放和设备变量映射必须来自已核验的 profile 数据，不从名称推导。"
+  ]
+}

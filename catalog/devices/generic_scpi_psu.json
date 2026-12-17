@@ -1,0 +1,66 @@
+{
+  "catalog_id": "generic_scpi_psu",
+  "display_name": "通用 SCPI 程控直流电源（普源/固纬/艾德克斯/优利德）",
+  "category": "psu",
+  "vendor": "通用 SCPI",
+  "protocols": ["scpi_serial", "scpi_tcp"],
+  "default_comm": { "baudrate": 115200, "bytesize": 8, "parity": "N", "stopbits": 1, "eol": "\n" },
+  "description": "标准 SCPI-1999 程控直流电源（MEAS:VOLT? / MEAS:CURR? / VOLT / CURR / OUTP）",
+  "probe": { "action": "identify", "type": "AI", "protocol_addr": "MEAS:VOLT?", "unit": "V" },
+  "channels": [
+    {
+      "key": "v_meas",
+      "type": "AI",
+      "name_tpl": "AI_CH{st}_{prefix}_VOLT",
+      "desc_tpl": "{dev_name} 输出电压",
+      "unit": "V",
+      "low_range": 0.0,
+      "high_range": 60.0,
+      "precision": 3,
+      "protocol_addr": "MEAS:VOLT?"
+    },
+    {
+      "key": "i_meas",
+      "type": "AI",
+      "name_tpl": "AI_CH{st}_{prefix}_CURR",
+      "desc_tpl": "{dev_name} 输出电流",
+      "unit": "A",
+      "low_range": 0.0,
+      "high_range": 10.0,
+      "precision": 3,
+      "protocol_addr": "MEAS:CURR?"
+    },
+    {
+      "key": "v_set",
+      "type": "AO",
+      "name_tpl": "AO_CH{st}_{prefix}_VSET",
+      "desc_tpl": "{dev_name} 设定电压",
+      "unit": "V",
+      "low_range": 0.0,
+      "high_range": 60.0,
+      "precision": 3,
+      "protocol_addr": "VOLT?|VOLT {value:.3f}",
+      "safe_state": 0.0
+    },
+    {
+      "key": "i_set",
+      "type": "AO",
+      "name_tpl": "AO_CH{st}_{prefix}_ISET",
+      "desc_tpl": "{dev_name} 设定限流",
+      "unit": "A",
+      "low_range": 0.0,
+      "high_range": 10.0,
+      "precision": 3,
+      "protocol_addr": "CURR?|CURR {value:.3f}",
+      "safe_state": 0.1
+    },
+    {
+      "key": "out_en",
+      "type": "DO",
+      "name_tpl": "DO_CH{st}_{prefix}_OUT",
+      "desc_tpl": "{dev_name} 输出开关",
+      "protocol_addr": "OUTP?|OUTP {on_off}",
+      "safe_state": 0
+    }
+  ]
+}

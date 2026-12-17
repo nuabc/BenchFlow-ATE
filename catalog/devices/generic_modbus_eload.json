@@ -1,0 +1,53 @@
+{
+  "catalog_id": "generic_modbus_eload",
+  "display_name": "通用 Modbus 程控电子负载（CC/回读）",
+  "category": "load",
+  "vendor": "通用电子负载",
+  "protocols": ["modbus_rtu", "modbus_tcp"],
+  "default_comm": { "baudrate": 9600, "bytesize": 8, "parity": "N", "stopbits": 1 },
+  "description": "支持大端 float32 电压/电流回读与带载通断控制的 Modbus 电子负载模板（按实机手册核对寄存器）",
+  "probe": { "action": "read", "type": "AI", "func_code": 3, "register_type": "holding", "register_hex": "0x0000", "data_type": "float32", "scale": 1.0, "unit": "V" },
+  "channels": [
+    {
+      "key": "v_meas",
+      "type": "AI",
+      "name_tpl": "AI_CH{st}_{prefix}_VOLT",
+      "desc_tpl": "{dev_name} 端电压回读",
+      "unit": "V",
+      "low_range": 0.0,
+      "high_range": 80.0,
+      "precision": 3,
+      "func_code": 3,
+      "register_type": "holding",
+      "register_hex": "0x0000",
+      "data_type": "float32",
+      "scale": 1.0
+    },
+    {
+      "key": "i_meas",
+      "type": "AI",
+      "name_tpl": "AI_CH{st}_{prefix}_CURR",
+      "desc_tpl": "{dev_name} 负载电流回读",
+      "unit": "A",
+      "low_range": 0.0,
+      "high_range": 15.0,
+      "precision": 3,
+      "func_code": 3,
+      "register_type": "holding",
+      "register_hex": "0x0002",
+      "data_type": "float32",
+      "scale": 1.0
+    },
+    {
+      "key": "load_en",
+      "type": "DO",
+      "name_tpl": "DO_CH{st}_{prefix}_EN",
+      "desc_tpl": "{dev_name} 带载开关",
+      "func_code": 5,
+      "register_type": "coil",
+      "register_hex": "0x0000",
+      "data_type": "bool",
+      "safe_state": 0
+    }
+  ]
+}

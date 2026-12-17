@@ -1,0 +1,17 @@
+﻿通道类型,通道号,通道名,描述,类型序号,工程单位,量程下限,量程上限,精度,时间平均ms,采集器从站,功能码,寄存器地址(hex),寄存器类型,数据类型,缩放系数,缩放偏移,容差类型,容差值,校准周期天,仪表型号,序列号,制造商,备注,设备ID,协议寻址,来源标记,安全态
+AI,0,AI_CH0_PSU_VOLT,工位1程控电源 输出电压回读,1,V,0.0,32.0,2,0,1,3,0x0010,holding,uint16,0.01,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_1_PSU,psu_0,,device:psu_0,
+AI,0,AI_CH0_PSU_CURR,工位1程控电源 输出电流回读,2,A,0.0,5.0,3,0,1,3,0x0011,holding,uint16,0.001,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_1_PSU,psu_0,,device:psu_0,
+AO,0,AO_CH0_PSU_VSET,工位1程控电源 目标电压设定,1,V,0.0,32.0,2,0,1,6,0x0000,holding,uint16,0.01,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_1_PSU,psu_0,,device:psu_0,0.0
+DO,0,DO_CH0_PSU_OUT,工位1程控电源 输出开关,1,,,,0,0,1,6,0x0001,holding,uint16,1,0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_1_PSU,psu_0,,device:psu_0,0
+AI,1,AI_CH1_PSU_VOLT,工位2程控电源 输出电压回读,1,V,0.0,32.0,2,0,2,3,0x0010,holding,uint16,0.01,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_2_PSU,psu_1,,device:psu_1,
+AI,1,AI_CH1_PSU_CURR,工位2程控电源 输出电流回读,2,A,0.0,5.0,3,0,2,3,0x0011,holding,uint16,0.001,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_2_PSU,psu_1,,device:psu_1,
+AO,1,AO_CH1_PSU_VSET,工位2程控电源 目标电压设定,1,V,0.0,32.0,2,0,2,6,0x0000,holding,uint16,0.01,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_2_PSU,psu_1,,device:psu_1,0.0
+DO,1,DO_CH1_PSU_OUT,工位2程控电源 输出开关,1,,,,0,0,2,6,0x0001,holding,uint16,1,0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_2_PSU,psu_1,,device:psu_1,0
+AI,2,AI_CH2_PSU_VOLT,工位3程控电源 输出电压回读,1,V,0.0,32.0,2,0,3,3,0x0010,holding,uint16,0.01,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_3_PSU,psu_2,,device:psu_2,
+AI,2,AI_CH2_PSU_CURR,工位3程控电源 输出电流回读,2,A,0.0,5.0,3,0,3,3,0x0011,holding,uint16,0.001,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_3_PSU,psu_2,,device:psu_2,
+AO,2,AO_CH2_PSU_VSET,工位3程控电源 目标电压设定,1,V,0.0,32.0,2,0,3,6,0x0000,holding,uint16,0.01,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_3_PSU,psu_2,,device:psu_2,0.0
+DO,2,DO_CH2_PSU_OUT,工位3程控电源 输出开关,1,,,,0,0,3,6,0x0001,holding,uint16,1,0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_3_PSU,psu_2,,device:psu_2,0
+AI,3,AI_CH3_PSU_VOLT,工位4程控电源 输出电压回读,1,V,0.0,32.0,2,0,4,3,0x0010,holding,uint16,0.01,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_4_PSU,psu_3,,device:psu_3,
+AI,3,AI_CH3_PSU_CURR,工位4程控电源 输出电流回读,2,A,0.0,5.0,3,0,4,3,0x0011,holding,uint16,0.001,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_4_PSU,psu_3,,device:psu_3,
+AO,3,AO_CH3_PSU_VSET,工位4程控电源 目标电压设定,1,V,0.0,32.0,2,0,4,6,0x0000,holding,uint16,0.01,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_4_PSU,psu_3,,device:psu_3,0.0
+DO,3,DO_CH3_PSU_OUT,工位4程控电源 输出开关,1,,,,0,0,4,6,0x0001,holding,uint16,1,0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,STATION_4_PSU,psu_3,,device:psu_3,0

@@ -1,0 +1,94 @@
+[
+  {
+    "meta": {
+      "procedure_id": "multi-burnin",
+      "equipment": "demo-multi-ch",
+      "doc_number": "",
+      "doc_rev": "1.0",
+      "description": "4 工位并行通电核对流程"
+    },
+    "mode": "AUTO",
+    "parameter_links": {
+      "PL001": {
+        "alias": "PSU_OUT",
+        "ts_param": "DO_CH{n}_PSU_OUT"
+      },
+      "PL002": {
+        "alias": "PSU_VOLT",
+        "ts_param": "AI_CH{n}_PSU_VOLT"
+      },
+      "PL003": {
+        "alias": "PSU_CURR",
+        "ts_param": "AI_CH{n}_PSU_CURR"
+      }
+    },
+    "paragraphs": [
+      {
+        "para_num": "1",
+        "para_name": "上电测试",
+        "order": 0,
+        "test_points": [
+          {
+            "tp_id": "1-1",
+            "order": 0,
+            "duration_s": 5.0,
+            "pause": false,
+            "max_time_s": 5.0,
+            "stability_s": 1.0,
+            "until": "ALWAYS",
+            "msg": "[ ATS ] 开启通道电源并监测电压电流",
+            "params": [
+              {
+                "param_link": "PL001",
+                "nominal": 1.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL002",
+                "display": true,
+                "report": true,
+                "low_lim": 0.0,
+                "high_lim": 32.0,
+                "stability_s": 1.0
+              },
+              {
+                "param_link": "PL003",
+                "display": true,
+                "report": true,
+                "low_lim": 0.0,
+                "high_lim": 5.0,
+                "stability_s": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "para_num": "2",
+        "para_name": "安全收尾",
+        "order": 1,
+        "test_points": [
+          {
+            "tp_id": "2-1",
+            "order": 0,
+            "duration_s": 2.0,
+            "pause": false,
+            "max_time_s": 2.0,
+            "stability_s": 0.0,
+            "until": "ALWAYS",
+            "msg": "[ ATS ] 关闭电源输出",
+            "params": [
+              {
+                "param_link": "PL001",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

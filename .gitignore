@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Runtime logs, reports, backups & local secrets
+logs/
+*.bak
+*.bak-*
+backups/
+config/INITIAL_PASSWORD.txt
+config/users.json
+config/battery_sessions.json
+config/part_bindings_*.json
+config/calibration/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.dsh_reviews/

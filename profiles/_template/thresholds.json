@@ -1,0 +1,7 @@
+{
+  "_note": "Template only. Every safety limit must be approved from device requirements; do not copy guessed values.",
+  "global_defaults": {},
+  "channel_overrides": {},
+  "gate_thresholds": {},
+  "cmm_limits": {}
+}

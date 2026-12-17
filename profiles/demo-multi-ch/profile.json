@@ -1,0 +1,76 @@
+{
+  "profile_name": "demo-multi-ch",
+  "description": "4 工位多通道并行老化与测试台（仿真演示）",
+  "machine_ids": [
+    "M4"
+  ],
+  "default_machine": "M4",
+  "nomenclature": {
+    "item": "被测模块",
+    "serial": "产品条码",
+    "variant": "测试档位"
+  },
+  "hardware": {
+    "vendor": "Modular BenchFlow",
+    "protocol": "modbus_rtu",
+    "transport": "COM3",
+    "baudrate": 9600,
+    "bytesize": 8,
+    "parity": "N",
+    "stopbits": 1
+  },
+  "machines": {
+    "M4": {
+      "channels": 4,
+      "ports": {
+        "data": "COM3",
+        "bus_main": "COM3"
+      },
+      "polls": [
+        {
+          "name": "bus_main_s1_f3_1",
+          "bus_id": "bus_main",
+          "slave": 1,
+          "func": 3,
+          "start": "0x0010",
+          "count": 2
+        },
+        {
+          "name": "bus_main_s2_f3_1",
+          "bus_id": "bus_main",
+          "slave": 2,
+          "func": 3,
+          "start": "0x0010",
+          "count": 2
+        },
+        {
+          "name": "bus_main_s3_f3_1",
+          "bus_id": "bus_main",
+          "slave": 3,
+          "func": 3,
+          "start": "0x0010",
+          "count": 2
+        },
+        {
+          "name": "bus_main_s4_f3_1",
+          "bus_id": "bus_main",
+          "slave": 4,
+          "func": 3,
+          "start": "0x0010",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "ui": {
+    "grid_min_px": 280,
+    "stale_after_s": 10,
+    "require_serial_before_start": false
+  },
+  "device_roles": {
+    "STATION_1_PSU": "psu_0",
+    "STATION_2_PSU": "psu_1",
+    "STATION_3_PSU": "psu_2",
+    "STATION_4_PSU": "psu_3"
+  }
+}

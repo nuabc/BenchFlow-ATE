@@ -1,0 +1,24 @@
+{
+  "catalog_id": "generic_modbus_di_8ch",
+  "display_name": "通用工业 8 路光耦隔离 DI 模块（Modbus RTU/TCP）",
+  "category": "io",
+  "vendor": "通用工业",
+  "protocols": ["modbus_rtu", "modbus_tcp"],
+  "default_comm": { "baudrate": 9600, "bytesize": 8, "parity": "N", "stopbits": 1 },
+  "description": "标准 FC02 离散量输入模块（地址 0x0000..0x0007，用于指示灯/干接点/急停回读）",
+  "probe": { "action": "read", "type": "DI", "func_code": 2, "register_type": "discrete", "register_hex": "0x0000" },
+  "channels": [
+    {
+      "key": "di{i1}",
+      "repeat": 8,
+      "type": "DI",
+      "name_tpl": "DI_CH{st}_{prefix}_IN{i1}",
+      "desc_tpl": "{dev_name} 输入 IN{i1}",
+      "func_code": 2,
+      "register_type": "discrete",
+      "register_base": "0x0000",
+      "register_step": 1,
+      "data_type": "bool"
+    }
+  ]
+}

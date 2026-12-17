@@ -1,0 +1,31 @@
+{
+  "profile_name": "replace-with-device-id",
+  "description": "【未验证】替换为经设备资料确认的名称",
+  "machine_ids": ["M4"],
+  "default_machine": "M4",
+  "hardware": {
+    "vendor": "【未验证】",
+    "protocol": "Modbus RTU",
+    "transport": "【未验证】",
+    "baudrate": 9600,
+    "bytesize": 8,
+    "parity": "N",
+    "stopbits": 1,
+    "timeout_s": 1.0,
+    "retries": 1
+  },
+  "machines": {
+    "M4": {
+      "channels": 4,
+      "ports": {"data": "【未验证】"},
+      "polls": []
+    }
+  },
+  "ui": {
+    "grid_min_px": 300,
+    "stale_after_s": 10,
+    "hero_signals": [],
+    "phase_states": [],
+    "reference_lines": []
+  }
+}

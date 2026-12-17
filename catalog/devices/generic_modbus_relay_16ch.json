@@ -1,0 +1,25 @@
+{
+  "catalog_id": "generic_modbus_relay_16ch",
+  "display_name": "通用工业 16 路隔离继电器（Modbus RTU/TCP）",
+  "category": "relay",
+  "vendor": "通用工业",
+  "protocols": ["modbus_rtu", "modbus_tcp"],
+  "default_comm": { "baudrate": 9600, "bytesize": 8, "parity": "N", "stopbits": 1 },
+  "description": "标准 FC05/FC01 线圈型 16 路继电器模块（地址 0x0000..0x000F，安全态默认断开）",
+  "probe": { "action": "read", "type": "DO", "func_code": 1, "register_type": "coil", "register_hex": "0x0000" },
+  "channels": [
+    {
+      "key": "k{i1}",
+      "repeat": 16,
+      "type": "DO",
+      "name_tpl": "DO_CH{st}_{prefix}_K{i1}",
+      "desc_tpl": "{dev_name} 继电器 K{i1}",
+      "func_code": 5,
+      "register_type": "coil",
+      "register_base": "0x0000",
+      "register_step": 1,
+      "data_type": "bool",
+      "safe_state": 0
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "catalog_id": "owon_xdm1041_scpi",
+  "display_name": "OWON XDM1041 / 通用 SCPI 台式万用表",
+  "category": "dmm",
+  "vendor": "OWON / 通用 SCPI",
+  "protocols": ["scpi_serial", "scpi_tcp"],
+  "default_comm": { "baudrate": 115200, "bytesize": 8, "parity": "N", "stopbits": 1, "eol": "\n" },
+  "description": "标准 SCPI 台式数字万用表（RS-232 115200 或网口 5025，支持 *IDN? 与 MEAS? 实时读数）",
+  "probe": { "action": "identify", "type": "AI", "protocol_addr": "MEAS?", "unit": "V" },
+  "init_cmds": ["CONF:VOLT:DC AUTO"],
+  "channels": [
+    {
+      "key": "meas",
+      "type": "AI",
+      "name_tpl": "AI_CH{st}_{prefix}_MEAS",
+      "desc_tpl": "{dev_name} 主测量值",
+      "unit": "V",
+      "low_range": -1000.0,
+      "high_range": 1000.0,
+      "precision": 4,
+      "protocol_addr": "MEAS?"
+    }
+  ]
+}

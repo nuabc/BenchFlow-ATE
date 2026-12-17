@@ -1,0 +1,69 @@
+{
+  "catalog_id": "generic_modbus_psu",
+  "display_name": "通用 Modbus 程控直流电源（0–32V / 5A）",
+  "category": "psu",
+  "vendor": "通用程控电源",
+  "protocols": ["modbus_rtu", "modbus_tcp"],
+  "default_comm": { "baudrate": 9600, "bytesize": 8, "parity": "N", "stopbits": 1 },
+  "description": "标准 Modbus 保持寄存器程控电源模板（接入具体品牌后按手册微调寄存器地址与缩放系数）",
+  "probe": { "action": "read", "type": "AI", "func_code": 3, "register_type": "holding", "register_hex": "0x0010", "data_type": "uint16", "scale": 0.01, "unit": "V" },
+  "channels": [
+    {
+      "key": "v_meas",
+      "type": "AI",
+      "name_tpl": "AI_CH{st}_{prefix}_VOLT",
+      "desc_tpl": "{dev_name} 输出电压回读",
+      "unit": "V",
+      "low_range": 0.0,
+      "high_range": 32.0,
+      "precision": 2,
+      "func_code": 3,
+      "register_type": "holding",
+      "register_hex": "0x0010",
+      "data_type": "uint16",
+      "scale": 0.01
+    },
+    {
+      "key": "i_meas",
+      "type": "AI",
+      "name_tpl": "AI_CH{st}_{prefix}_CURR",
+      "desc_tpl": "{dev_name} 输出电流回读",
+      "unit": "A",
+      "low_range": 0.0,
+      "high_range": 5.0,
+      "precision": 3,
+      "func_code": 3,
+      "register_type": "holding",
+      "register_hex": "0x0011",
+      "data_type": "uint16",
+      "scale": 0.001
+    },
+    {
+      "key": "v_set",
+      "type": "AO",
+      "name_tpl": "AO_CH{st}_{prefix}_VSET",
+      "desc_tpl": "{dev_name} 目标电压设定",
+      "unit": "V",
+      "low_range": 0.0,
+      "high_range": 32.0,
+      "precision": 2,
+      "func_code": 6,
+      "register_type": "holding",
+      "register_hex": "0x0000",
+      "data_type": "uint16",
+      "scale": 0.01,
+      "safe_state": 0.0
+    },
+    {
+      "key": "out_en",
+      "type": "DO",
+      "name_tpl": "DO_CH{st}_{prefix}_OUT",
+      "desc_tpl": "{dev_name} 输出开关",
+      "func_code": 6,
+      "register_type": "holding",
+      "register_hex": "0x0001",
+      "data_type": "uint16",
+      "safe_state": 0
+    }
+  ]
+}

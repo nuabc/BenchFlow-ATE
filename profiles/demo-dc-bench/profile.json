@@ -1,0 +1,90 @@
+{
+  "profile_name": "demo-dc-bench",
+  "description": "通用直流电源与负载一体化测试台（Multi-Bus 仿真演示）",
+  "machine_ids": [
+    "M1"
+  ],
+  "default_machine": "M1",
+  "nomenclature": {
+    "item": "被测电源模块",
+    "serial": "产品序列号",
+    "variant": "规格型号"
+  },
+  "hardware": {
+    "vendor": "Modular BenchFlow",
+    "protocol": "Multi-Bus (modbus_rtu+scpi_serial)",
+    "transport": "COM3, COM4",
+    "baudrate": 9600,
+    "bytesize": 8,
+    "parity": "N",
+    "stopbits": 1
+  },
+  "machines": {
+    "M1": {
+      "channels": 1,
+      "ports": {
+        "data": "COM3",
+        "bus_485": "COM3",
+        "bus_scpi": "COM4"
+      },
+      "polls": [
+        {
+          "name": "bus_485_s2_f3_1",
+          "bus_id": "bus_485",
+          "slave": 2,
+          "func": 3,
+          "start": "0x0010",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "ui": {
+    "grid_min_px": 320,
+    "stale_after_s": 10,
+    "require_serial_before_start": false,
+    "hero_signals": [
+      {
+        "channel": "AI_CH0_PSU1_VOLT",
+        "label": "输出电压",
+        "unit": "V",
+        "big": true,
+        "digits": 2
+      },
+      {
+        "channel": "AI_CH0_PSU1_CURR",
+        "label": "输出电流",
+        "unit": "A",
+        "big": true,
+        "digits": 3
+      },
+      {
+        "channel": "AI_CH0_DMM1_MEAS",
+        "label": "基准台表",
+        "unit": "V",
+        "big": false,
+        "digits": 4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "id": "S1",
+      "name": "直流产测主工位",
+      "channels": [
+        "AI_CH0_PSU1_VOLT",
+        "AI_CH0_PSU1_CURR",
+        "AI_CH0_DMM1_MEAS",
+        "AO_CH0_PSU1_VSET",
+        "DO_CH0_PSU1_OUT",
+        "DO_CH0_RLY1_K1",
+        "DO_CH0_RLY1_K2"
+      ]
+    }
+  ],
+  "device_roles": {
+    "MAIN_RELAY": "rly1",
+    "MAIN_PSU": "psu1",
+    "MAIN_DMM": "dmm1"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_note": "Controlled engineering unit vocabulary. Add new physical units here without changing framework code.",
+  "voltage": [
+    "V",
+    "mV",
+    "kV"
+  ],
+  "current": [
+    "A",
+    "mA",
+    "uA"
+  ],
+  "power": [
+    "W",
+    "mW",
+    "kW"
+  ],
+  "resistance": [
+    "Ohm",
+    "mOhm",
+    "kOhm",
+    "MOhm"
+  ],
+  "temperature": [
+    "degC",
+    "degF",
+    "K"
+  ],
+  "frequency": [
+    "Hz",
+    "kHz",
+    "MHz"
+  ],
+  "time": [
+    "s",
+    "ms",
+    "min",
+    "h"
+  ],
+  "pressure": [
+    "Pa",
+    "kPa",
+    "MPa",
+    "bar",
+    "PSI",
+    "PSIG"
+  ],
+  "flow": [
+    "L/min",
+    "GPM",
+    "CCPM"
+  ],
+  "speed": [
+    "RPM"
+  ],
+  "torque": [
+    "N.m",
+    "IN-LB"
+  ],
+  "ratio": [
+    "%",
+    "ppm"
+  ],
+  "capacity": [
+    "Ah",
+    "mAh",
+    "Wh"
+  ],
+  "_legacy_aliases": {
+    "℃": "degC",
+    "°C": "degC",
+    "°F": "degF",
+    "F": "degF",
+    "AMP": "A",
+    "VDC": "V",
+    "VAC": "V",
+    "Ω": "Ohm"
+  }
+}

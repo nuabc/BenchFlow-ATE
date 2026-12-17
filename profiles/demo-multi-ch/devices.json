@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "buses": [
+    {
+      "id": "bus_main",
+      "protocol": "modbus_rtu",
+      "port": "COM3",
+      "baudrate": 9600
+    }
+  ],
+  "devices": [
+    {
+      "id": "psu_0",
+      "name": "工位1程控电源",
+      "catalog_id": "generic_modbus_psu",
+      "bus_id": "bus_main",
+      "address": {
+        "slave": 1
+      },
+      "mode": "simulated",
+      "station_index": 0,
+      "prefix": "PSU",
+      "role": "STATION_1_PSU"
+    },
+    {
+      "id": "psu_1",
+      "name": "工位2程控电源",
+      "catalog_id": "generic_modbus_psu",
+      "bus_id": "bus_main",
+      "address": {
+        "slave": 2
+      },
+      "mode": "simulated",
+      "station_index": 1,
+      "prefix": "PSU",
+      "role": "STATION_2_PSU"
+    },
+    {
+      "id": "psu_2",
+      "name": "工位3程控电源",
+      "catalog_id": "generic_modbus_psu",
+      "bus_id": "bus_main",
+      "address": {
+        "slave": 3
+      },
+      "mode": "simulated",
+      "station_index": 2,
+      "prefix": "PSU",
+      "role": "STATION_3_PSU"
+    },
+    {
+      "id": "psu_3",
+      "name": "工位4程控电源",
+      "catalog_id": "generic_modbus_psu",
+      "bus_id": "bus_main",
+      "address": {
+        "slave": 4
+      },
+      "mode": "simulated",
+      "station_index": 3,
+      "prefix": "PSU",
+      "role": "STATION_4_PSU"
+    }
+  ]
+}

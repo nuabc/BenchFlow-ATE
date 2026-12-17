@@ -1,0 +1,30 @@
+{
+  "catalog_id": "art_dam3158_adc_8ch",
+  "display_name": "阿尔泰 DAM-3158/A 8 路差分模拟量采集（±10V）",
+  "category": "adc",
+  "vendor": "阿尔泰 ART",
+  "protocols": ["modbus_rtu"],
+  "default_comm": { "baudrate": 9600, "bytesize": 8, "parity": "N", "stopbits": 1 },
+  "description": "真 8 路差分 16 位采集模块（需拔跳线 JP1~JP8 切 ±10V 电压量程，FC04 起始 0x0100）",
+  "probe": { "action": "read", "type": "AI", "func_code": 4, "register_type": "input", "register_hex": "0x0100", "data_type": "int16", "scale": 0.00030517578125, "unit": "V" },
+  "channels": [
+    {
+      "key": "ai{i1}",
+      "repeat": 8,
+      "type": "AI",
+      "name_tpl": "AI_CH{st}_{prefix}_V{i1}",
+      "desc_tpl": "{dev_name} 差分通道 CH{i1}",
+      "unit": "V",
+      "low_range": -10.0,
+      "high_range": 10.0,
+      "precision": 3,
+      "func_code": 4,
+      "register_type": "input",
+      "register_base": "0x0100",
+      "register_step": 1,
+      "data_type": "int16",
+      "scale": 0.00030517578125,
+      "offset": 0.0
+    }
+  ]
+}
