@@ -8,6 +8,7 @@
 
 *Lightweight, Configuration-Driven Open-Source Automated Test Equipment (ATE) & Benchtop Measurement Framework*
 
+[![CI](https://github.com/nuabc/BenchFlow-ATE/actions/workflows/ci.yml/badge.svg)](https://github.com/nuabc/BenchFlow-ATE/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-2563EB.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](https://www.python.org/)
 [![Web HMI](https://img.shields.io/badge/Web%20HMI-Zero%20Build%20%7C%20Dark%20%26%20Light-059669.svg)](#web-hmi-overview-p1--p13)
