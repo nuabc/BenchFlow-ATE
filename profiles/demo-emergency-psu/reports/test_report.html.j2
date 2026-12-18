@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>测试报告 — {{ procedure.meta.procedure_id if procedure.meta else '' }}</title>
+<style>
+body{font-family:"Microsoft YaHei",sans-serif;font-size:13px;color:#222;margin:0;padding:28px 32px;background:#fff}
+h1{font-size:20px;margin:0 0 4px;color:#0b3d5c}
+h2{font-size:15px;color:#0b3d5c;border-bottom:2px solid #0b3d5c;padding-bottom:5px;margin:22px 0 10px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 20px;font-size:12px;margin:12px 0 6px}
+.meta .k{color:#666}
+.meta .v{font-weight:600;font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th{background:#eef3f7;text-align:left;padding:6px 8px;border:1px solid #cfd8e0;font-weight:600}
+td{padding:5px 8px;border:1px solid #dfe6ec;font-family:Consolas,monospace}
+td.txt{font-family:"Microsoft YaHei",sans-serif}
+.pass{color:#0a7a3d;font-weight:600}
+.fail{color:#b3261e;font-weight:600;background:#fdecea}
+.unknown{color:#8a6a2e;font-weight:600;background:#fdf6e3}
+.summary{display:flex;gap:22px;margin:14px 0;padding:12px 16px;background:#f6f9fb;border-left:4px solid #0b3d5c}
+.summary div{font-size:12px;color:#555}
+.summary b{display:block;font-size:20px;font-family:Consolas,monospace}
+.overall{font-size:16px;font-weight:700;padding:10px 16px;border-radius:4px;margin:10px 0}
+.overall.PASS{background:#e7f6ec;color:#0a7a3d}
+.overall.FAIL{background:#fdecea;color:#b3261e}
+.overall.UNKNOWN{background:#fdf6e3;color:#8a6a2e}
+.foot{margin-top:26px;padding-top:12px;border-top:1px solid #cfd8e0;font-size:11px;color:#888;
+display:flex;justify-content:space-between}
+.parahead{background:#f2f5f8;font-weight:600;font-family:"Microsoft YaHei",sans-serif}
+.tphead td{border-top:1px solid #cfd8e0;background:#fafcfe}
+@media print{body{padding:12px} .noprint{display:none}}
+</style>
+</head>
+<body>
+<h1>通用台架 电池充放电测试报告</h1>
+<div style="color:#666;font-size:12px">BenchFlow ATE 通用测控系统 · 生成于 {{ generated_at }}</div>
+
+<div class="meta">
+  <div><span class="k">工序</span><br><span class="v">{{ procedure.meta.procedure_id if procedure.meta else '—' }}</span></div>
+  <div><span class="k">描述</span><br><span class="v">{{ procedure.meta.description if procedure.meta else '—' }}</span></div>
+  <div><span class="k">规程号</span><br><span class="v">{{ procedure.meta.doc_number if procedure.meta else '—' }} {{ procedure.meta.doc_rev if procedure.meta else '' }}</span></div>
+  <div><span class="k">模式</span><br><span class="v">{{ procedure.mode or '—' }}</span></div>
+</div>
+
+{% set ns = namespace(p=0, f=0, u=0) %}
+{% for r in results %}
+  {% if r.verdict == 'PASS' %}{% set ns.p = ns.p + 1 %}
+  {% elif r.verdict == 'FAIL' %}{% set ns.f = ns.f + 1 %}
+  {% else %}{% set ns.u = ns.u + 1 %}{% endif %}
+{% endfor %}
+{% set overall = 'FAIL' if ns.f > 0 else ('UNKNOWN' if ns.u > 0 else ('PASS' if ns.p > 0 else 'UNKNOWN')) %}
+
+<div class="summary">
+  <div>判定项<b>{{ results|length }}</b></div>
+  <div>通过<b class="pass">{{ ns.p }}</b></div>
+  <div>不合格<b class="fail">{{ ns.f }}</b></div>
+  <div>不可判定<b class="unknown">{{ ns.u }}</b></div>
+</div>
+
+<div class="overall {{ overall }}">
+  总判定：{% if overall == 'PASS' %}全部通过{% elif overall == 'FAIL' %}存在不合格项{% else %}不可判定（数据或判稳未满足）{% endif %}
+</div>
+
+<h2>逐项判定</h2>
+<table>
+  <tr>
+    <th style="width:60px">段落</th><th style="width:70px">测试点</th>
+    <th title="参数显示名（通道描述去掉通道后缀，照参照端口径）；灰色小字是契约通道标识，以此为准">参数</th><th style="width:80px">标称</th>
+    <th style="width:90px">实测</th><th style="width:80px">偏差</th>
+    <th style="width:70px">判定</th><th>说明</th>
+  </tr>
+  {% set last_para = namespace(v=None) %}
+  {% for r in results %}
+    {% if r.paragraph != last_para.v %}
+      {% set last_para.v = r.paragraph %}
+      <tr class="parahead"><td colspan="8">§ {{ r.paragraph }}</td></tr>
+    {% endif %}
+    <tr>
+      <td>{{ r.paragraph }}</td>
+      <td>{{ r.test_point }}</td>
+      <td class="txt" title="{{ r.desc }}（{{ r.channel }}）">
+        <b>{{ r.label or r.channel }}</b>
+        <span style="color:#8a949e;font-size:10.5px">{{ r.channel }}</span></td>
+      <td>{{ '%.4g'|format(r.nominal) if (r.nominal is not none and r.nominal == r.nominal) else '—' }}</td>
+      <td>{{ '%.4g'|format(r.measured) if (r.measured is not none and r.measured == r.measured) else '—' }}</td>
+      <td>{{ '%+.4g'|format(r.deviation) if (r.deviation is not none and r.deviation == r.deviation) else '—' }}</td>
+      <td class="{{ r.verdict|lower }}">{{ r.verdict }}</td>
+      <td class="txt" style="font-size:11px;color:#666">{{ r.reason or '' }}</td>
+    </tr>
+  {% endfor %}
+</table>
+
+<h2>测试点实测值（抓取）</h2>
+{# ★★ 照 标准试验台 `16-测试程序编写与报告生成.md` §3.4 的生成流程：
+     按 Paragraph 分组 → 按 TestPoint 排序 → 每个 TestPoint 列其参数的
+     Nominal / LowLim / HighLim / 实测值 / Deviation / PASS-FAIL。
+   ★ 这里用的是**抓取值**（稳定后取的平均，定格不变），不是逐拍值 ——
+     标准试验台 的口径是「从 CSV 读实测值（**该测试点时间范围内的平均/最后值**）」。
+   ★ 只列 `TestParameter.Report` 为真的参数（本框架 = `params[].report`）。
+   ★ 没抓到的测试点**也列出来**：缺值比没有更该被发现。 #}
+{% if capture_rows %}
+<table>
+  <tr>
+    <th style="width:60px">段落</th><th style="width:70px">测试点</th>
+    <th title="参数显示名（通道描述去掉通道后缀，照参照端口径）；灰色小字是契约通道标识，以此为准">参数</th><th style="width:80px">目标值</th>
+    <th style="width:120px">限值</th><th style="width:90px">实测值（抓取）</th>
+    <th style="width:80px">偏差</th><th style="width:70px">结论</th>
+    <th style="width:92px">抓取方式</th>
+  </tr>
+  {% for para in capture_rows %}
+    <tr class="parahead"><td colspan="9">§ {{ para.para_num }} {{ para.para_name }}</td></tr>
+    {% for tp in para.test_points %}
+      <tr class="tphead">
+        <td></td>
+        <td class="txt"><b>{{ tp.tp_id }}</b></td>
+        <td class="txt" colspan="7" style="font-size:11px;color:#666">
+          {% if not tp.captured %}<span style="color:#b3261e">★ 本步未抓到实测值</span> · {% endif %}
+          {% if tp.pause %}[ 人工确认 ] · {% endif %}
+          时长 {{ tp.duration_s }} s{% if tp.msg %} · {{ tp.msg }}{% endif %}
+        </td>
+      </tr>
+      {% for r in tp.rows %}
+        <tr>
+          <td></td>
+          <td></td>
+          <td class="txt" title="{{ r.desc }}（{{ r.channel }}）">
+            <b>{{ r.label or r.alias }}</b>
+            <span style="color:#8a949e;font-size:10.5px">{{ r.alias }}</span></td>
+          <td>{{ '%.4g'|format(r.nominal) if (r.nominal is not none and r.nominal == r.nominal) else '—' }}</td>
+          <td>{% if r.low is not none or r.high is not none -%}
+                {{ '%.4g'|format(r.low) if (r.low is not none and r.low == r.low) else '—' }} ~
+                {{ '%.4g'|format(r.high) if (r.high is not none and r.high == r.high) else '—' }}
+              {%- else %}—{% endif %}</td>
+          <td style="font-weight:600">{{ '%.4g'|format(r.measured) if (r.measured is not none and r.measured == r.measured) else '—' }}</td>
+          <td>{{ '%+.4g'|format(r.deviation) if (r.deviation is not none and r.deviation == r.deviation) else '—' }}</td>
+          <td class="{{ (r.verdict or 'unknown')|lower }}">
+            {{ r.verdict if r.verdict else '只记录' }}</td>
+          <td class="txt" style="font-size:11px;color:#666">
+            {%- if r.reason == 'auto' %}自动
+            {%- elif r.reason == 'manual' %}手动
+            {%- else %}—{% endif -%}
+            {%- if r.stable is sameas true %}（稳）{% elif r.stable is sameas false %}（未稳）{% endif -%}
+            {%- if r.stable_for_s is not none %} · 已稳 {{ '%.4g'|format(r.stable_for_s) }} s{% endif -%}
+          </td>
+        </tr>
+      {% endfor %}
+    {% endfor %}
+  {% endfor %}
+</table>
+<div style="font-size:11px;color:#888;margin-top:6px">
+  ★ 「实测值（抓取）」= 稳定后取**稳定窗口的平均**，定格不变（不是最后一拍）；
+  抓取方式「自动」= 满足本步稳定性要求（已稳定够要求的秒数）后自动抓，「手动」= 操作员点抓。
+  ★ 结论按 标准试验台 口径：实测值是否落在 [下限, 上限] 内；未写限值的参数**只记录、不判定**。
+</div>
+{% else %}
+<div style="font-size:12px;color:#8a6a2e;padding:10px 14px;background:#fdf6e3">
+  本工序没有可进报告的参数，或还没有任何抓取值 —— 尚无"测试点实测值"可列。
+</div>
+{% endif %}
+
+{% if report_cells %}
+<h2>专用计算报表单元格（SpecialCalc）</h2>
+<table>
+  <tr><th style="width:240px">报表项</th><th>计算值</th></tr>
+  {% for k, v in report_cells.items() %}
+  <tr>
+    <td class="txt"><b>{{ k }}</b></td>
+    <td>{{ '%.6g'|format(v) if (v is number and v == v) else v }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if judge_summary %}
+<h2>汇总</h2>
+<div style="font-size:12px;color:#555">
+  共 {{ judge_summary.total }} 项：通过 {{ judge_summary.pass }}，
+  不合格 {{ judge_summary.fail }}，不可判定 {{ judge_summary.unknown }}。
+</div>
+{% endif %}
+
+<div class="foot">
+  <span>ATS922 v0.1 · {{ procedure.meta.equipment if procedure.meta else '' }}</span>
+  <span>本报告由程序自动生成，判定依据见阈值配置文件</span>
+</div>
+
+<div class="noprint" style="margin-top:20px;text-align:right">
+  <button onclick="window.print()" style="padding:8px 20px;font-size:13px;cursor:pointer">
+    打印 / 导出 PDF
+  </button>
+</div>
+</body>
+</html>

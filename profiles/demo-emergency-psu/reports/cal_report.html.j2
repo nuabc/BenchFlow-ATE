@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>校准报告 — {{ channel.name }}</title>
+<style>
+body{font-family:"Microsoft YaHei",sans-serif;font-size:13px;color:#222;margin:0;padding:28px 32px;background:#fff}
+h1{font-size:19px;margin:0 0 4px;color:#0b3d5c}
+h2{font-size:14px;color:#0b3d5c;border-bottom:2px solid #0b3d5c;padding-bottom:5px;margin:20px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th{background:#eef3f7;text-align:left;padding:6px 8px;border:1px solid #cfd8e0;font-weight:600}
+td{padding:5px 8px;border:1px solid #dfe6ec;font-family:Consolas,monospace}
+td.txt{font-family:"Microsoft YaHei",sans-serif}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 18px;font-size:12px;margin:10px 0}
+.kv .k{color:#666}.kv .v{font-weight:600;font-family:Consolas,monospace}
+.pass{color:#0a7a3d;font-weight:600}
+.fail{color:#b3261e;font-weight:600;background:#fdecea}
+.result{font-size:15px;font-weight:700;padding:9px 16px;border-radius:4px;margin:12px 0}
+.result.PASS{background:#e7f6ec;color:#0a7a3d}
+.result.FAIL{background:#fdecea;color:#b3261e}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid #cfd8e0;font-size:11px;color:#888;
+display:flex;justify-content:space-between}
+@media print{body{padding:12px}.noprint{display:none}}
+</style>
+</head>
+<body>
+<h1>校准报告</h1>
+<div style="color:#666;font-size:12px">BenchFlow ATE 通用测控系统 · 生成于 {{ generated_at }}</div>
+
+<h2>通道与传感器信息</h2>
+<div class="kv">
+  {# ★★ 2026-10-08（需求方裁定 C5：报告层必须与命名契约一致）：
+     「通道标识」= **契约字段**（`AI_CH0_CELL_VOLT`）—— 它对表、查手册、写记录时用，
+       是**唯一权威**；「显示名」= 自由可读文本，只供人阅读。
+     ★ 为什么要分开写清：原先两行并排（"通道名 / 描述"），看不出哪个是权威 ——
+       而描述一旦与契约漂移，报告里就出现"同一个量两种说法"，现场对不上号。
+       现在契约字段置于前、并标明"以本行为准"，显示名后随、标明"仅可读"。
+     ★ 一致性由校验项 `channels:desc_consistent` 守（描述里写错通道号 ⇒ 报 error）。 #}
+  <div><span class="k">通道标识（契约，以此为准）</span><br><span class="v">{{ channel.name }}</span></div>
+  <div><span class="k">显示名（仅可读）</span><br><span class="v">{{ channel.description or '—' }}</span></div>
+  <div><span class="k">工程单位</span><br><span class="v">{{ channel.unit or '—' }}</span></div>
+  <div><span class="k">量程</span><br><span class="v">{{ channel.low_range }} ~ {{ channel.high_range }}</span></div>
+  <div><span class="k">仪表型号</span><br><span class="v">{{ channel.model_num or '—' }}</span></div>
+  <div><span class="k">序列号</span><br><span class="v">{{ channel.serial_num or '—' }}</span></div>
+  <div><span class="k">制造商</span><br><span class="v">{{ channel.manufacturer or '—' }}</span></div>
+  <div><span class="k">容差</span><br><span class="v">{{ channel.tol_type or '—' }} {{ channel.tol_value if channel.tol_value else '' }}</span></div>
+  <div><span class="k">校准周期</span><br><span class="v">{{ channel.cal_days or '—' }} 天</span></div>
+</div>
+
+<h2>本次校准信息</h2>
+<div class="kv">
+  <div><span class="k">执行人</span><br><span class="v">{{ operator or '—' }}</span></div>
+  <div><span class="k">标准器编号</span><br><span class="v">{{ cal_equipment_id or '—' }}</span></div>
+  <div><span class="k">标准器到期日</span><br><span class="v">{{ cal_equipment_due or '—' }}</span></div>
+</div>
+
+<h2>逐点数据</h2>
+<table>
+  <tr>
+    <th style="width:40px">#</th><th>激励值（标准器）</th><th>实测值（显示）</th>
+    <th>As Found（旧值）</th><th>偏差</th><th style="width:60px">判定</th>
+  </tr>
+  {% set ns = namespace(fail=0) %}
+  {% for p in points %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ '%.4g'|format(p.stimulus) if p.stimulus is not none else '—' }}</td>
+      <td>{{ '%.4g'|format(p.measured) if p.measured is not none else '—' }}</td>
+      <td>{{ '%.4g'|format(p.as_found) if p.as_found is not none else '—' }}</td>
+      <td class="{{ 'fail' if p.passed is sameas false else '' }}">
+        {{ '%+.4g'|format(p.deviation) if p.deviation is not none else '—' }}
+      </td>
+      <td class="{{ 'pass' if p.passed is sameas true else ('fail' if p.passed is sameas false else '') }}">
+        {{ 'PASS' if p.passed else ('FAIL' if p.passed is sameas false else '—') }}
+      </td>
+    </tr>
+    {% if p.passed is sameas false %}{% set ns.fail = ns.fail + 1 %}{% endif %}
+  {% endfor %}
+</table>
+
+<div class="result {{ 'FAIL' if ns.fail else 'PASS' }}">
+  {{ 'CALIBRATION FAILED —— %d 个点超差'|format(ns.fail) if ns.fail else 'CALIBRATION PASSED' }}
+</div>
+
+<div class="foot">
+  <span>容量：{{ points|length }} 点</span>
+  <span>ATS922 v0.1 · 判定依据：通道容差配置</span>
+</div>
+
+<div class="noprint" style="margin-top:18px;text-align:right">
+  <button onclick="window.print()" style="padding:8px 20px;font-size:13px;cursor:pointer">打印 / 导出 PDF</button>
+</div>
+</body>
+</html>
