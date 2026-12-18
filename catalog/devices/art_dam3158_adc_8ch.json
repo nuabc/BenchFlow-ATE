@@ -13,7 +13,7 @@
       "repeat": 8,
       "type": "AI",
       "name_tpl": "AI_CH{st}_{prefix}_V{i1}",
-      "desc_tpl": "{dev_name} 差分通道 CH{i1}",
+      "desc_tpl": "{dev_name} 差分输入 AI{i1}",
       "unit": "V",
       "low_range": -10.0,
       "high_range": 10.0,

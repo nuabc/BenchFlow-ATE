@@ -12,6 +12,16 @@
 [![NI-VISA](https://img.shields.io/badge/NI--VISA-Not%20Required-F59E0B.svg)](#核心架构与技术亮点)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](#参与贡献与扩展)
 
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/ui-dashboard-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/ui-dashboard-light.png">
+  <img alt="BenchFlow ATE 4 工位并行监控实机界面" src="docs/images/ui-dashboard-dark.png" width="100%">
+</picture>
+
+*<sub>BenchFlow ATE 离线单文件 Web HMI（自适应深/浅双主题 · Doto 点阵工业遥测读数 · 4 工位独立并行状态机）</sub>*
+
 </div>
 
 ---
@@ -39,6 +49,75 @@
 | **📋 零代码流程编排 + Excel/CSV** | 产线工程师不想学 JSON/YAML，也不想碰 `ParameterLinks` | 2 行卡片式可视化编排（告别横向滚动）；原生 **UTF-8 BOM CSV 导出/导入**，Windows Excel 双击即编辑；支持**单步试跑（Dry Run）** |
 | **🛡️ 工业级安全与合规底盘** | 现场最怕“急停被登录挡住”“试跑忘断电”“报告被篡改” | **急停免鉴权常驻直达**；真机单步试跑**强制自动恢复安全态（`safe_state`）**；RBAC 角色权限 + **append-only 哈希链防篡改审计日志** |
 | **🎨 深/浅双主题 + 白标定制** | 暗车间要护眼、办公室要清爽、交付客户要换客户 Logo | 顶栏一键切**深色工业风 / 浅色工程风**；P13 系统设置直接配置**系统标题、顶栏品牌与检验报告抬头** |
+
+---
+
+## 🖥️ 实机界面画廊（UI Showcase）
+
+> 全部截图均来自本仓库内置示范档案实机运行画面（单文件 `web/index.html`，零前端构建、零外部 CDN，断网工控机即开即用；点击图片可看高清原图）。
+
+| 深色工业主题 · 4 工位并行主看板 (`P1`) | 浅色工程主题 · 4 工位并行主看板 (`P1`) |
+| :---: | :---: |
+| [![深色工业主题主看板](docs/images/ui-dashboard-dark.png)](docs/images/ui-dashboard-dark.png) | [![浅色工程主题主看板](docs/images/ui-dashboard-light.png)](docs/images/ui-dashboard-light.png) |
+| 暗车间护眼高对比配色、独立启停/条码绑定、急停常驻免鉴权 | 办公室/实验室一键切浅色工程风，自动记忆主题偏好 |
+
+| 设备接入 2.0 · 多总线实时拓扑与硬件积木 (`P6 Tab ①`) | 零代码流程编排 · 2 行卡片与单步安全试跑 (`P6 Tab ②`) |
+| :---: | :---: |
+| [![设备接入 2.0 硬件拓扑](docs/images/ui-onboarding-topo.png)](docs/images/ui-onboarding-topo.png) | [![零代码流程编排与试跑](docs/images/ui-procedure-builder.png)](docs/images/ui-procedure-builder.png) |
+| 实时多总线拓扑图 + 8 款现货快捷积木 + 免重启扫站与在线点测 | 告别横向滚动条 + Excel/CSV 互导 + 容差硬判与自动安全复位 |
+
+---
+
+## 🏭 真实工程实战案例（Zero-PCB Case Studies）
+
+BenchFlow ATE 源自真实工业与高可靠电源测试设备一线交付经验。下面 **3 套已脱敏的可运行实例档案**已全部内置在 `profiles/` 中，展示如何用 **现货工业模块 + 零自研 PCB**，将传统 3~4 个月的非标测试台周期压缩到 **4~6 周**：
+
+### 实例 1：28V 应急电源模块 · 零自研 PCB 综合测试台（`profiles/demo-emergency-psu`）
+
+> **痛点与成果**：某 28V 直流应急电源单元（含正常母线充电、备用电池切换、多支路带载压降、星式热敏网络与远程状态回读）原本需要定制多块转接板和商业机箱；改用 BenchFlow + 现货 DIN 导轨模块后，**零自研 PCB、2 条总线混挂 6 台标准模块，4 周完成机箱组装与全自动测试上线**。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/case-emergency-psu-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/case-emergency-psu-light.png">
+  <img alt="实战案例：28V 应急电源零自研 PCB 综合测试台拓扑" src="docs/images/case-emergency-psu-dark.png" width="100%">
+</picture>
+
+> 💡 本地可交互拓扑图：[`docs/case-emergency-psu.html`](docs/case-emergency-psu.html)（支持切换「供电与负载切换链路 / 高侧浮地精密测量链路」2 个引导视图）。
+
+| 现货模块 | 总线与寻址 | 对应积木模板 | 工程职责与关键安全设计 |
+|---|---|---|---|
+| **16 路隔离继电器矩阵** | RS-485 `COM3` · `Slave #1` | `generic_modbus_relay_16ch` | 主母线接入、多支路负载切入、热敏仿真网络切换；**软件互锁防止模拟电源误带满载** |
+| **8 路光耦隔离 DI** | RS-485 `COM3` · `Slave #2` | `generic_modbus_di_8ch` | 回读面板故障/就绪指示、继电器辅助触点反馈与安全互锁状态 |
+| **8 路 16 位差分 ADC** | RS-485 `COM3` · `Slave #3` | `art_dam3158_adc_8ch` | 真差分采集应急输出支路电压与压降，消除共地噪声串扰 |
+| **2 台程控直流电源** | RS-485 `COM3` · `Slave #4 / #5` | `generic_modbus_psu` | `#4` 提供 28V 主母线激励，`#5` 提供 6V 备用电池电压模拟 |
+| **浮地 SCPI 台式万用表** | 隔离串口 `COM4` · `SCPI` | `owon_xdm1041_scpi` | 配合高侧四端精密分流器实现**电气浮地 mA 级待机/充电电流精密校核** |
+
+```bash
+# 一键运行「28V 应急电源综合测试台」仿真实例（含 6 步完整自动测试规程）
+python src/main.py --port 8080 --profile demo-emergency-psu --driver simulated
+```
+
+---
+
+### 实例 2：4 工位工业直流充电器 · 并行老化与出厂终检台（`profiles/demo-multi-ch`）
+
+- **典型场景**：中小批量工业充电器 / DC 模块产线终检，要求 **4 工位独立扫码、独立启停/暂停、独立判 PASS/FAIL**，互不拖慢节拍，并自动留存逐拍趋势与防篡改检验报告。
+- **零 PCB 组合**：1 根 USB-RS485 菊花链串接 4 路程控电源/电子负载与隔离采集模块，通过 `CH{n}` 通道模板一套工序同时驱动 4 个独立状态机（实机界面见上方 P1 深/浅主题主看板）。
+- **一键体验**：
+  ```bash
+  python src/main.py --port 8080 --profile demo-multi-ch --machine M4 --driver simulated
+  ```
+
+---
+
+### 实例 3：研发桌面 Multi-Bus 混合仿真联调台（`profiles/demo-dc-bench`）
+
+- **典型场景**：新产品试制阶段，继电器与程控电源已经到位，但高精度 SCPI 台表还在采购周期内；传统做法只能停工等仪表，或临时改写测试脚本。
+- **BenchFlow 解法**：在 `devices.json` 中把已到货的 485 设备设为 `"mode": "live"`，把未到货的 SCPI 台表单独设为 `"mode": "simulated"`，**同一台架混合运行真机 + 仿真**；台表到货插上线后仅改一个字段切 `"live"` 即可直接投产。
+- **一键体验**：
+  ```bash
+  python src/main.py --port 8080 --profile demo-dc-bench --driver simulated
+  ```
 
 ---
 

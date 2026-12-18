@@ -1,0 +1,133 @@
+{
+  "profile_name": "demo-emergency-psu",
+  "description": "28V 应急电源模块零自研 PCB 综合测试台（双程控电源 + 浮地 SCPI 台表 + 16路继电器 + 16位差分ADC）",
+  "machine_ids": [
+    "M1"
+  ],
+  "default_machine": "M1",
+  "nomenclature": {
+    "item": "应急电源模块",
+    "serial": "产品序列号",
+    "variant": "构型版本"
+  },
+  "hardware": {
+    "vendor": "Modular BenchFlow",
+    "protocol": "Multi-Bus (modbus_rtu+scpi_serial)",
+    "transport": "COM3, COM4",
+    "baudrate": 9600,
+    "bytesize": 8,
+    "parity": "N",
+    "stopbits": 1
+  },
+  "machines": {
+    "M1": {
+      "channels": 1,
+      "ports": {
+        "data": "COM3",
+        "bus_485": "COM3",
+        "bus_scpi": "COM4"
+      },
+      "polls": [
+        {
+          "name": "bus_485_s2_f2_1",
+          "bus_id": "bus_485",
+          "slave": 2,
+          "func": 2,
+          "start": "0x0000",
+          "count": 8
+        },
+        {
+          "name": "bus_485_s3_f4_1",
+          "bus_id": "bus_485",
+          "slave": 3,
+          "func": 4,
+          "start": "0x0100",
+          "count": 8
+        },
+        {
+          "name": "bus_485_s4_f3_1",
+          "bus_id": "bus_485",
+          "slave": 4,
+          "func": 3,
+          "start": "0x0010",
+          "count": 2
+        },
+        {
+          "name": "bus_485_s5_f3_1",
+          "bus_id": "bus_485",
+          "slave": 5,
+          "func": 3,
+          "start": "0x0010",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "ui": {
+    "grid_min_px": 320,
+    "stale_after_s": 10,
+    "require_serial_before_start": false,
+    "hero_signals": [
+      {
+        "channel": "AI_CH0_PSU1_VOLT",
+        "label": "28V 主母线",
+        "unit": "V",
+        "big": true,
+        "digits": 2
+      },
+      {
+        "channel": "AI_CH0_PSU1_CURR",
+        "label": "主母线电流",
+        "unit": "A",
+        "big": true,
+        "digits": 3
+      },
+      {
+        "channel": "AI_CH0_DMM1_MEAS",
+        "label": "浮地精密台表",
+        "unit": "V",
+        "big": false,
+        "digits": 4
+      },
+      {
+        "channel": "AI_CH0_ADC1_V1",
+        "label": "应急输出电压",
+        "unit": "V",
+        "big": false,
+        "digits": 2
+      }
+    ]
+  },
+  "stations": [
+    {
+      "id": "S1",
+      "name": "28V 应急电源综合工位",
+      "channels": [
+        "AI_CH0_PSU1_VOLT",
+        "AI_CH0_PSU1_CURR",
+        "AI_CH0_PSU2_VOLT",
+        "AI_CH0_DMM1_MEAS",
+        "AI_CH0_ADC1_V1",
+        "AI_CH0_ADC1_V2",
+        "AO_CH0_PSU1_VSET",
+        "AO_CH0_PSU2_VSET",
+        "DO_CH0_PSU1_OUT",
+        "DO_CH0_PSU2_OUT",
+        "DO_CH0_RLY1_K1",
+        "DO_CH0_RLY1_K2",
+        "DO_CH0_RLY1_K3",
+        "DO_CH0_RLY1_K4",
+        "DI_CH0_DI1_IN1",
+        "DI_CH0_DI1_IN2"
+      ]
+    }
+  ],
+  "device_roles": {
+    "MATRIX_RELAY": "rly1",
+    "STATUS_DI": "di1",
+    "BRANCH_ADC": "adc1",
+    "MAIN_28V_PSU": "psu1",
+    "BATT_SIM_PSU": "psu2",
+    "FLOATING_DMM": "dmm1"
+  }
+}

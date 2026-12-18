@@ -1,0 +1,395 @@
+[
+  {
+    "meta": {
+      "procedure_id": "emergency-psu-atp",
+      "equipment": "demo-emergency-psu",
+      "doc_number": "ATP-28V-DEMO",
+      "doc_rev": "1.0",
+      "description": "28V 应急电源模块零自研 PCB 综合自动化测试规程（脱敏示例）"
+    },
+    "mode": "AUTO",
+    "parameter_links": {
+      "PL001": {
+        "alias": "RLY1_K1",
+        "ts_param": "DO_CH0_RLY1_K1"
+      },
+      "PL002": {
+        "alias": "RLY1_K2",
+        "ts_param": "DO_CH0_RLY1_K2"
+      },
+      "PL003": {
+        "alias": "PSU1_OUT",
+        "ts_param": "DO_CH0_PSU1_OUT"
+      },
+      "PL004": {
+        "alias": "PSU1_VOLT",
+        "ts_param": "AI_CH0_PSU1_VOLT"
+      },
+      "PL005": {
+        "alias": "PSU1_VSET",
+        "ts_param": "AO_CH0_PSU1_VSET"
+      },
+      "PL006": {
+        "alias": "DMM1_MEAS",
+        "ts_param": "AI_CH0_DMM1_MEAS"
+      },
+      "PL007": {
+        "alias": "PSU2_VSET",
+        "ts_param": "AO_CH0_PSU2_VSET"
+      },
+      "PL008": {
+        "alias": "PSU2_OUT",
+        "ts_param": "DO_CH0_PSU2_OUT"
+      },
+      "PL009": {
+        "alias": "PSU2_VOLT",
+        "ts_param": "AI_CH0_PSU2_VOLT"
+      },
+      "PL010": {
+        "alias": "ADC1_V1",
+        "ts_param": "AI_CH0_ADC1_V1"
+      },
+      "PL011": {
+        "alias": "RLY1_K3",
+        "ts_param": "DO_CH0_RLY1_K3"
+      },
+      "PL012": {
+        "alias": "RLY1_K4",
+        "ts_param": "DO_CH0_RLY1_K4"
+      },
+      "PL013": {
+        "alias": "PSU1_CURR",
+        "ts_param": "AI_CH0_PSU1_CURR"
+      },
+      "PL014": {
+        "alias": "ADC1_V2",
+        "ts_param": "AI_CH0_ADC1_V2"
+      },
+      "PL015": {
+        "alias": "RLY1_K5",
+        "ts_param": "DO_CH0_RLY1_K5"
+      }
+    },
+    "paragraphs": [
+      {
+        "para_num": "1",
+        "para_name": "上电前安全预检",
+        "order": 0,
+        "test_points": [
+          {
+            "tp_id": "1-1",
+            "order": 0,
+            "duration_s": 2.0,
+            "pause": true,
+            "max_time_s": 2.0,
+            "stability_s": 0.0,
+            "until": "MANUAL_NEXT",
+            "msg": "[ OPERATOR ] 确认被测应急电源线束插接牢固、负载箱与互锁处于断开状态",
+            "params": [
+              {
+                "param_link": "PL001",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL002",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL003",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL004",
+                "display": true,
+                "report": true,
+                "nominal": 0.0,
+                "low_lim": 0.0,
+                "high_lim": 32.0
+              }
+            ],
+            "on_fail_jump": {
+              "tp_id": "6-1",
+              "message": ""
+            }
+          }
+        ]
+      },
+      {
+        "para_num": "2",
+        "para_name": "28V正常母线待机充电",
+        "order": 1,
+        "test_points": [
+          {
+            "tp_id": "2-1",
+            "order": 0,
+            "duration_s": 4.0,
+            "pause": false,
+            "max_time_s": 4.0,
+            "stability_s": 1.0,
+            "until": "ALWAYS",
+            "msg": "[ ATS ] 闭合主母线继电器，施加 28V DC，校验充电电流与浮地台表读数",
+            "params": [
+              {
+                "param_link": "PL001",
+                "nominal": 1.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL005",
+                "nominal": 28.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL003",
+                "nominal": 1.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL004",
+                "display": true,
+                "report": true,
+                "nominal": 28.0,
+                "low_lim": 0.0,
+                "high_lim": 32.0,
+                "stability_s": 1.0
+              },
+              {
+                "param_link": "PL006",
+                "display": true,
+                "report": true,
+                "nominal": 28.0,
+                "low_lim": -10.0,
+                "high_lim": 35.0,
+                "stability_s": 1.0
+              }
+            ],
+            "on_fail_jump": {
+              "tp_id": "6-1",
+              "message": ""
+            }
+          }
+        ]
+      },
+      {
+        "para_num": "3",
+        "para_name": "备用电池模拟切换",
+        "order": 2,
+        "test_points": [
+          {
+            "tp_id": "3-1",
+            "order": 0,
+            "duration_s": 4.0,
+            "pause": false,
+            "max_time_s": 4.0,
+            "stability_s": 1.0,
+            "until": "ALWAYS",
+            "msg": "[ ATS ] 接入 6V 电池模拟电源（严格执行互锁防满载），核对空载输出电压",
+            "params": [
+              {
+                "param_link": "PL002",
+                "nominal": 1.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL007",
+                "nominal": 6.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL008",
+                "nominal": 1.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL009",
+                "display": true,
+                "report": true,
+                "nominal": 6.0,
+                "low_lim": 0.0,
+                "high_lim": 32.0,
+                "stability_s": 1.0
+              },
+              {
+                "param_link": "PL010",
+                "display": true,
+                "report": true,
+                "nominal": 6.0,
+                "low_lim": -10.0,
+                "high_lim": 10.0,
+                "stability_s": 1.0
+              }
+            ],
+            "on_fail_jump": {
+              "tp_id": "6-1",
+              "message": ""
+            }
+          }
+        ]
+      },
+      {
+        "para_num": "4",
+        "para_name": "阶梯带载与压降校验",
+        "order": 3,
+        "test_points": [
+          {
+            "tp_id": "4-1",
+            "order": 0,
+            "duration_s": 5.0,
+            "pause": false,
+            "max_time_s": 5.0,
+            "stability_s": 2.0,
+            "until": "ALWAYS",
+            "msg": "[ ATS ] 逐级切入负载支路继电器 K3/K4，监测输出支路压降与主回路电流",
+            "params": [
+              {
+                "param_link": "PL011",
+                "nominal": 1.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL012",
+                "nominal": 1.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL013",
+                "display": true,
+                "report": true,
+                "nominal": 1.5,
+                "low_lim": 0.0,
+                "high_lim": 10.0,
+                "stability_s": 2.0
+              },
+              {
+                "param_link": "PL014",
+                "display": true,
+                "report": true,
+                "nominal": 5.8,
+                "low_lim": -10.0,
+                "high_lim": 10.0,
+                "stability_s": 2.0
+              }
+            ],
+            "on_fail_jump": {
+              "tp_id": "6-1",
+              "message": ""
+            }
+          }
+        ]
+      },
+      {
+        "para_num": "5",
+        "para_name": "远程控制与热敏网络校验",
+        "order": 4,
+        "test_points": [
+          {
+            "tp_id": "5-1",
+            "order": 0,
+            "duration_s": 3.0,
+            "pause": false,
+            "max_time_s": 3.0,
+            "stability_s": 1.0,
+            "until": "ALWAYS",
+            "msg": "[ ATS ] 切换控制回路与星式热敏阻值仿真，回读 DI 状态指示反馈",
+            "params": [
+              {
+                "param_link": "PL015",
+                "nominal": 1.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL006",
+                "display": true,
+                "report": true,
+                "nominal": 28.0,
+                "low_lim": -10.0,
+                "high_lim": 35.0,
+                "stability_s": 1.0
+              }
+            ],
+            "on_fail_jump": {
+              "tp_id": "6-1",
+              "message": ""
+            }
+          }
+        ]
+      },
+      {
+        "para_num": "6",
+        "para_name": "安全卸荷与全链路复位",
+        "order": 5,
+        "test_points": [
+          {
+            "tp_id": "6-1",
+            "order": 0,
+            "duration_s": 2.0,
+            "pause": false,
+            "max_time_s": 2.0,
+            "stability_s": 0.0,
+            "until": "ALWAYS",
+            "msg": "[ ATS ] 依次断开负载支路、关闭双路电源输出并复位全部继电器至安全态",
+            "params": [
+              {
+                "param_link": "PL015",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL012",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL011",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL002",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL008",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL003",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              },
+              {
+                "param_link": "PL001",
+                "nominal": 0.0,
+                "display": false,
+                "report": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

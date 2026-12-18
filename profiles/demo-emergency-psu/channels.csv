@@ -1,0 +1,42 @@
+﻿通道类型,通道号,通道名,描述,类型序号,工程单位,量程下限,量程上限,精度,时间平均ms,采集器从站,功能码,寄存器地址(hex),寄存器类型,数据类型,缩放系数,缩放偏移,安全态,容差类型,容差值,校准周期天,仪表型号,序列号,制造商,备注,设备ID,协议寻址,来源标记
+DO,0,DO_CH0_RLY1_K1,16路继电器矩阵 继电器 K1,1,,,,0,0,1,5,0x0000,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K2,16路继电器矩阵 继电器 K2,2,,,,0,0,1,5,0x0001,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K3,16路继电器矩阵 继电器 K3,3,,,,0,0,1,5,0x0002,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K4,16路继电器矩阵 继电器 K4,4,,,,0,0,1,5,0x0003,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K5,16路继电器矩阵 继电器 K5,5,,,,0,0,1,5,0x0004,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K6,16路继电器矩阵 继电器 K6,6,,,,0,0,1,5,0x0005,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K7,16路继电器矩阵 继电器 K7,7,,,,0,0,1,5,0x0006,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K8,16路继电器矩阵 继电器 K8,8,,,,0,0,1,5,0x0007,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K9,16路继电器矩阵 继电器 K9,9,,,,0,0,1,5,0x0008,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K10,16路继电器矩阵 继电器 K10,10,,,,0,0,1,5,0x0009,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K11,16路继电器矩阵 继电器 K11,11,,,,0,0,1,5,0x000A,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K12,16路继电器矩阵 继电器 K12,12,,,,0,0,1,5,0x000B,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K13,16路继电器矩阵 继电器 K13,13,,,,0,0,1,5,0x000C,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K14,16路继电器矩阵 继电器 K14,14,,,,0,0,1,5,0x000D,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K15,16路继电器矩阵 继电器 K15,15,,,,0,0,1,5,0x000E,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DO,0,DO_CH0_RLY1_K16,16路继电器矩阵 继电器 K16,16,,,,0,0,1,5,0x000F,coil,bool,1,0,0,,,0,通用工业 16 路隔离继电器（Modbus RTU/TCP）,,通用工业,MATRIX_RELAY,rly1,,device:rly1
+DI,0,DI_CH0_DI1_IN1,8路状态隔离DI 输入 IN1,1,,,,0,0,2,2,0x0000,discrete,bool,1,0,,,,0,通用工业 8 路光耦隔离 DI 模块（Modbus RTU/TCP）,,通用工业,STATUS_DI,di1,,device:di1
+DI,0,DI_CH0_DI1_IN2,8路状态隔离DI 输入 IN2,2,,,,0,0,2,2,0x0001,discrete,bool,1,0,,,,0,通用工业 8 路光耦隔离 DI 模块（Modbus RTU/TCP）,,通用工业,STATUS_DI,di1,,device:di1
+DI,0,DI_CH0_DI1_IN3,8路状态隔离DI 输入 IN3,3,,,,0,0,2,2,0x0002,discrete,bool,1,0,,,,0,通用工业 8 路光耦隔离 DI 模块（Modbus RTU/TCP）,,通用工业,STATUS_DI,di1,,device:di1
+DI,0,DI_CH0_DI1_IN4,8路状态隔离DI 输入 IN4,4,,,,0,0,2,2,0x0003,discrete,bool,1,0,,,,0,通用工业 8 路光耦隔离 DI 模块（Modbus RTU/TCP）,,通用工业,STATUS_DI,di1,,device:di1
+DI,0,DI_CH0_DI1_IN5,8路状态隔离DI 输入 IN5,5,,,,0,0,2,2,0x0004,discrete,bool,1,0,,,,0,通用工业 8 路光耦隔离 DI 模块（Modbus RTU/TCP）,,通用工业,STATUS_DI,di1,,device:di1
+DI,0,DI_CH0_DI1_IN6,8路状态隔离DI 输入 IN6,6,,,,0,0,2,2,0x0005,discrete,bool,1,0,,,,0,通用工业 8 路光耦隔离 DI 模块（Modbus RTU/TCP）,,通用工业,STATUS_DI,di1,,device:di1
+DI,0,DI_CH0_DI1_IN7,8路状态隔离DI 输入 IN7,7,,,,0,0,2,2,0x0006,discrete,bool,1,0,,,,0,通用工业 8 路光耦隔离 DI 模块（Modbus RTU/TCP）,,通用工业,STATUS_DI,di1,,device:di1
+DI,0,DI_CH0_DI1_IN8,8路状态隔离DI 输入 IN8,8,,,,0,0,2,2,0x0007,discrete,bool,1,0,,,,0,通用工业 8 路光耦隔离 DI 模块（Modbus RTU/TCP）,,通用工业,STATUS_DI,di1,,device:di1
+AI,0,AI_CH0_ADC1_V1,8路16位差分ADC 差分输入 AI1,1,V,-10.0,10.0,3,0,3,4,0x0100,input,int16,0.00030517578125,0.0,,,,0,阿尔泰 DAM-3158/A 8 路差分模拟量采集（±10V）,,阿尔泰 ART,BRANCH_ADC,adc1,,device:adc1
+AI,0,AI_CH0_ADC1_V2,8路16位差分ADC 差分输入 AI2,2,V,-10.0,10.0,3,0,3,4,0x0101,input,int16,0.00030517578125,0.0,,,,0,阿尔泰 DAM-3158/A 8 路差分模拟量采集（±10V）,,阿尔泰 ART,BRANCH_ADC,adc1,,device:adc1
+AI,0,AI_CH0_ADC1_V3,8路16位差分ADC 差分输入 AI3,3,V,-10.0,10.0,3,0,3,4,0x0102,input,int16,0.00030517578125,0.0,,,,0,阿尔泰 DAM-3158/A 8 路差分模拟量采集（±10V）,,阿尔泰 ART,BRANCH_ADC,adc1,,device:adc1
+AI,0,AI_CH0_ADC1_V4,8路16位差分ADC 差分输入 AI4,4,V,-10.0,10.0,3,0,3,4,0x0103,input,int16,0.00030517578125,0.0,,,,0,阿尔泰 DAM-3158/A 8 路差分模拟量采集（±10V）,,阿尔泰 ART,BRANCH_ADC,adc1,,device:adc1
+AI,0,AI_CH0_ADC1_V5,8路16位差分ADC 差分输入 AI5,5,V,-10.0,10.0,3,0,3,4,0x0104,input,int16,0.00030517578125,0.0,,,,0,阿尔泰 DAM-3158/A 8 路差分模拟量采集（±10V）,,阿尔泰 ART,BRANCH_ADC,adc1,,device:adc1
+AI,0,AI_CH0_ADC1_V6,8路16位差分ADC 差分输入 AI6,6,V,-10.0,10.0,3,0,3,4,0x0105,input,int16,0.00030517578125,0.0,,,,0,阿尔泰 DAM-3158/A 8 路差分模拟量采集（±10V）,,阿尔泰 ART,BRANCH_ADC,adc1,,device:adc1
+AI,0,AI_CH0_ADC1_V7,8路16位差分ADC 差分输入 AI7,7,V,-10.0,10.0,3,0,3,4,0x0106,input,int16,0.00030517578125,0.0,,,,0,阿尔泰 DAM-3158/A 8 路差分模拟量采集（±10V）,,阿尔泰 ART,BRANCH_ADC,adc1,,device:adc1
+AI,0,AI_CH0_ADC1_V8,8路16位差分ADC 差分输入 AI8,8,V,-10.0,10.0,3,0,3,4,0x0107,input,int16,0.00030517578125,0.0,,,,0,阿尔泰 DAM-3158/A 8 路差分模拟量采集（±10V）,,阿尔泰 ART,BRANCH_ADC,adc1,,device:adc1
+AI,0,AI_CH0_PSU1_VOLT,28V主母线电源 输出电压回读,1,V,0.0,32.0,2,0,4,3,0x0010,holding,uint16,0.01,0.0,,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,MAIN_28V_PSU,psu1,,device:psu1
+AI,0,AI_CH0_PSU1_CURR,28V主母线电源 输出电流回读,2,A,0.0,5.0,3,0,4,3,0x0011,holding,uint16,0.001,0.0,,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,MAIN_28V_PSU,psu1,,device:psu1
+AO,0,AO_CH0_PSU1_VSET,28V主母线电源 目标电压设定,1,V,0.0,32.0,2,0,4,6,0x0000,holding,uint16,0.01,0.0,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,MAIN_28V_PSU,psu1,,device:psu1
+DO,0,DO_CH0_PSU1_OUT,28V主母线电源 输出开关,1,,,,0,0,4,6,0x0001,holding,uint16,1,0,0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,MAIN_28V_PSU,psu1,,device:psu1
+AI,0,AI_CH0_PSU2_VOLT,备用电池模拟电源 输出电压回读,1,V,0.0,32.0,2,0,5,3,0x0010,holding,uint16,0.01,0.0,,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,BATT_SIM_PSU,psu2,,device:psu2
+AI,0,AI_CH0_PSU2_CURR,备用电池模拟电源 输出电流回读,2,A,0.0,5.0,3,0,5,3,0x0011,holding,uint16,0.001,0.0,,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,BATT_SIM_PSU,psu2,,device:psu2
+AO,0,AO_CH0_PSU2_VSET,备用电池模拟电源 目标电压设定,1,V,0.0,32.0,2,0,5,6,0x0000,holding,uint16,0.01,0.0,0.0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,BATT_SIM_PSU,psu2,,device:psu2
+DO,0,DO_CH0_PSU2_OUT,备用电池模拟电源 输出开关,1,,,,0,0,5,6,0x0001,holding,uint16,1,0,0,,,0,通用 Modbus 程控直流电源（0–32V / 5A）,,通用程控电源,BATT_SIM_PSU,psu2,,device:psu2
+AI,0,AI_CH0_DMM1_MEAS,浮地SCPI台表 主测量值,1,V,-1000.0,1000.0,4,0,,,,,,1.0,0.0,,,,0,OWON XDM1041 / 通用 SCPI 台式万用表,,OWON / 通用 SCPI,FLOATING_DMM,dmm1,MEAS?,device:dmm1

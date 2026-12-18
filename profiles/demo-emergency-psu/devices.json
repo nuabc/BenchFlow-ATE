@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "buses": [
+    {
+      "id": "bus_485",
+      "protocol": "modbus_rtu",
+      "port": "COM3",
+      "baudrate": 9600,
+      "bytesize": 8,
+      "parity": "N",
+      "stopbits": 1
+    },
+    {
+      "id": "bus_scpi",
+      "protocol": "scpi_serial",
+      "port": "COM4",
+      "baudrate": 115200,
+      "eol": "\n"
+    }
+  ],
+  "devices": [
+    {
+      "id": "rly1",
+      "name": "16路继电器矩阵",
+      "catalog_id": "generic_modbus_relay_16ch",
+      "bus_id": "bus_485",
+      "address": {
+        "slave": 1
+      },
+      "mode": "simulated",
+      "station_index": 0,
+      "prefix": "RLY1",
+      "role": "MATRIX_RELAY"
+    },
+    {
+      "id": "di1",
+      "name": "8路状态隔离DI",
+      "catalog_id": "generic_modbus_di_8ch",
+      "bus_id": "bus_485",
+      "address": {
+        "slave": 2
+      },
+      "mode": "simulated",
+      "station_index": 0,
+      "prefix": "DI1",
+      "role": "STATUS_DI"
+    },
+    {
+      "id": "adc1",
+      "name": "8路16位差分ADC",
+      "catalog_id": "art_dam3158_adc_8ch",
+      "bus_id": "bus_485",
+      "address": {
+        "slave": 3
+      },
+      "mode": "simulated",
+      "station_index": 0,
+      "prefix": "ADC1",
+      "role": "BRANCH_ADC"
+    },
+    {
+      "id": "psu1",
+      "name": "28V主母线电源",
+      "catalog_id": "generic_modbus_psu",
+      "bus_id": "bus_485",
+      "address": {
+        "slave": 4
+      },
+      "mode": "simulated",
+      "station_index": 0,
+      "prefix": "PSU1",
+      "role": "MAIN_28V_PSU"
+    },
+    {
+      "id": "psu2",
+      "name": "备用电池模拟电源",
+      "catalog_id": "generic_modbus_psu",
+      "bus_id": "bus_485",
+      "address": {
+        "slave": 5
+      },
+      "mode": "simulated",
+      "station_index": 0,
+      "prefix": "PSU2",
+      "role": "BATT_SIM_PSU"
+    },
+    {
+      "id": "dmm1",
+      "name": "浮地SCPI台表",
+      "catalog_id": "owon_xdm1041_scpi",
+      "bus_id": "bus_scpi",
+      "address": {},
+      "mode": "simulated",
+      "station_index": 0,
+      "prefix": "DMM1",
+      "role": "FLOATING_DMM"
+    }
+  ]
+}

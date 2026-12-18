@@ -182,7 +182,7 @@ class _FakeModbusTCPServer:
 
 def test_builtin_demos():
     print('\n--- 1. Built-in Demo Profiles Validation ---')
-    for pname in ('demo-dc-bench', 'demo-multi-ch'):
+    for pname in ('demo-dc-bench', 'demo-multi-ch', 'demo-emergency-psu'):
         pdir = os.path.join(ROOT, 'profiles', pname)
         rep = profile_tools.validate_profile(pdir)
         errs = [c for c in rep['checks'] if c['level'] == 'error' and not c['ok']]

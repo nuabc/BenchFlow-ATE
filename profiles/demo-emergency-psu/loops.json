@@ -1,0 +1,4 @@
+{
+  "_note": "No controller loop is enabled by default. Add a reviewed loop only after plant and actuator validation.",
+  "loops": []
+}

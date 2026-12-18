@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "实战案例 — 28V 应急电源零自研 PCB 综合测试台拓扑",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [1340, 580],
+    "views": [
+      {
+        "id": "power-control",
+        "label": "供电与负载切换链路（双电源 + 16路继电器矩阵）",
+        "focus": ["pc", "bus485", "psu", "rly", "fixture", "uut"],
+        "note": "全部采用 DIN 导轨现货模块组装，软件执行互锁保护，防止模拟电源误带满载。"
+      },
+      {
+        "id": "precision-sense",
+        "label": "高侧浮地精密测量链路（SCPI 台表 + 16位差分 ADC）",
+        "focus": ["pc", "busscpi", "dmm", "daq", "uut"],
+        "note": "浮地台表配合高侧四端精密分流器测量毫安级充电电流，16位差分模块同步采多路输出。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "pc",
+      "type": "frontend",
+      "label": "工控机 / 便携测试主机",
+      "sublabel": "BenchFlow ATE · Web HMI",
+      "tag": "demo-emergency-psu · 零 VISA",
+      "pos": [45, 245],
+      "size": [195, 90]
+    },
+    {
+      "id": "bus485",
+      "type": "messagebus",
+      "label": "工业 RS-485 总线",
+      "sublabel": "COM3 · Modbus RTU",
+      "tag": "单根 USB-485 菊花链",
+      "pos": [325, 130],
+      "size": [185, 84]
+    },
+    {
+      "id": "busscpi",
+      "type": "messagebus",
+      "label": "独立 SCPI 测量口",
+      "sublabel": "COM4 · 115200 隔离",
+      "tag": "电气浮地 · 精密量测",
+      "pos": [325, 405],
+      "size": [185, 84]
+    },
+    {
+      "id": "psu",
+      "type": "backend",
+      "label": "双路程控直流电源",
+      "sublabel": "Slave #4 (28V) · #5 (6V)",
+      "tag": "主母线供电 + 电池模拟",
+      "pos": [610, 55],
+      "size": [225, 80]
+    },
+    {
+      "id": "rly",
+      "type": "security",
+      "label": "16 路隔离继电器矩阵",
+      "sublabel": "Slave #1 · FC05 / FC01",
+      "tag": "支路切换 · 软互锁防误带载",
+      "pos": [610, 175],
+      "size": [225, 80]
+    },
+    {
+      "id": "daq",
+      "type": "backend",
+      "label": "8路隔离DI + 16位ADC",
+      "sublabel": "Slave #2 DI · #3 差分采集",
+      "tag": "状态回读 + 多支路电压采样",
+      "pos": [610, 295],
+      "size": [225, 80]
+    },
+    {
+      "id": "dmm",
+      "type": "cloud",
+      "label": "浮地 SCPI 台式万用表",
+      "sublabel": "OWON XDM1041 · *IDN?",
+      "tag": "高侧四端分流 · mA级校验",
+      "pos": [610, 415],
+      "size": [225, 80]
+    },
+    {
+      "id": "fixture",
+      "type": "database",
+      "label": "DIN 导轨配电与负载箱",
+      "sublabel": "零自研 PCB · 标准端子组装",
+      "tag": "阶梯功率负载 + 星式热敏网络",
+      "pos": [975, 100],
+      "size": [300, 92]
+    },
+    {
+      "id": "uut",
+      "type": "external",
+      "label": "被测 28V 应急电源 (UUT)",
+      "sublabel": "应急电源模块 / DC 电源单元",
+      "tag": "自动完成待机 · 切换 · 带载全检",
+      "pos": [975, 325],
+      "size": [300, 104]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Multi-Bus 混合总线层（无 NI-VISA）",
+      "wraps": ["bus485", "busscpi"]
+    },
+    {
+      "kind": "region",
+      "label": "现货商业模块机箱（4 周交付 · 全部淘宝/工控标准件）",
+      "wraps": ["psu", "rly", "daq", "dmm"]
+    },
+    {
+      "kind": "security-group",
+      "label": "零自研 PCB 适配区与被测件接口",
+      "wraps": ["fixture", "uut"]
+    }
+  ],
+  "connections": [
+    { "id": "e1", "from": "pc", "to": "bus485", "label": "RTU 轮询/控制", "variant": "emphasis" },
+    { "id": "e2", "from": "pc", "to": "busscpi", "label": "SCPI 命令", "variant": "emphasis" },
+    { "id": "e3", "from": "bus485", "to": "psu", "label": "Slave #4/#5" },
+    { "id": "e4", "from": "bus485", "to": "rly", "label": "Slave #1", "variant": "security", "labelDx": 32, "labelDy": -14 },
+    { "id": "e5", "from": "bus485", "to": "daq", "label": "Slave #2/#3" },
+    { "id": "e6", "from": "busscpi", "to": "dmm", "label": "MEAS?", "variant": "emphasis" },
+    { "id": "e7", "from": "psu", "to": "fixture", "label": "28V / 6V 激励", "variant": "emphasis" },
+    { "id": "e8", "from": "rly", "to": "fixture", "label": "矩阵切入/互锁", "variant": "security" },
+    { "id": "e9", "from": "fixture", "to": "uut", "label": "快插航插线束", "variant": "emphasis", "labelDy": 55 },
+    { "id": "e10", "from": "uut", "to": "daq", "label": "支路电压 / DI反馈", "variant": "dashed" },
+    { "id": "e11", "from": "uut", "to": "dmm", "label": "高侧分流压降", "variant": "dashed" }
+  ]
+}

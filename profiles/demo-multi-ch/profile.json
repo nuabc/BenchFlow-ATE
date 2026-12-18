@@ -65,7 +65,23 @@
   "ui": {
     "grid_min_px": 280,
     "stale_after_s": 10,
-    "require_serial_before_start": false
+    "require_serial_before_start": false,
+    "hero_signals": [
+      {
+        "channel": "AI_CH{n}_PSU_VOLT",
+        "label": "输出电压",
+        "unit": "V",
+        "big": true,
+        "digits": 2
+      },
+      {
+        "channel": "AI_CH{n}_PSU_CURR",
+        "label": "充电电流",
+        "unit": "A",
+        "big": true,
+        "digits": 3
+      }
+    ]
   },
   "device_roles": {
     "STATION_1_PSU": "psu_0",
