@@ -1,0 +1,78 @@
+name: BenchFlow ATE CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }} · Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+        python-version: [ "3.10", "3.12" ]
+
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run environment preflight
+        run: python tools/preflight.py --tests
+
+      - name: Validate JSON configs & hardware catalog
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          files = list(Path('catalog').rglob('*.json')) + list(Path('config').rglob('*.json')) + list(Path('profiles').rglob('*.json'))
+          assert files, 'No JSON files found'
+          for f in files:
+              json.loads(f.read_text(encoding='utf-8'))
+          print(f'Validated {len(files)} JSON files OK')
+          "
+
+      - name: Check Web HMI JavaScript syntax
+        run: |
+          python -c "
+          import re, subprocess, tempfile
+          from pathlib import Path
+          html = Path('web/index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script(?:\s+[^>]*)?>(.*?)</script>', html, flags=re.S | re.I)
+          assert scripts, 'No <script> block found in web/index.html'
+          with tempfile.TemporaryDirectory() as td:
+              for idx, body in enumerate(scripts):
+                  js = Path(td) / f'inline_{idx}.js'
+                  js.write_text(body, encoding='utf-8')
+                  r = subprocess.run(['node', '--check', str(js)], capture_output=True, text=True)
+                  if r.returncode != 0:
+                      print(r.stderr)
+                      raise SystemExit(r.returncode)
+          print(f'Checked {len(scripts)} inline JS block(s) in web/index.html OK')
+          "
+
+      - name: Run BenchFlow ATE OSS test suite
+        run: python tests/test_benchflow_oss.py
