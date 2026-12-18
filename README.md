@@ -2,6 +2,8 @@
 
 # ⚡ BenchFlow ATE
 
+**简体中文** · [English](README_EN.md)
+
 **不画一块 PCB、不装几百 MB VISA 运行库 —— 用现货工业模块 10 分钟搭出一套现代化自动化测试台**
 
 *Lightweight, Configuration-Driven Open-Source Automated Test Equipment (ATE) & Benchtop Measurement Framework*
